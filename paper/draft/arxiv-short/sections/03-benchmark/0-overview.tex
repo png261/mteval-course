@@ -1,8 +1,7 @@
 % 03-benchmark — đoạn mở đầu của mục
 % Người phụ trách: Nhóm 1 (Trang)
-% Khung: bản main.pdf (12 hệ thống). Tổng số cặp: 55.092 = tổng cột "pairs" của 11 gói trong
-%   runs/2026-12-03_robustness_mutant_bias/summary.json (52.092) + 3.000 cặp của CVC4 (theo main.pdf; chưa có script).
-%   51.633 cặp hợp lệ = tổng cột #Cặp của Bảng tab:subjects; 13.467 mutant = tổng cột #Mutant.
+% Khung: bản main.pdf (12 hệ thống). Số liệu: code/experiments/outputs/table3_subjects_12pkg.md (Chi, commit 07182cb):
+%   55.092 cặp sinh ra, 51.633 cặp hợp lệ, 13.467 mutant, 1.120 mutant bị kill, 12 gói Zenodo 24424157.
 \mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 55.092 cặp test (51.633 cặp hợp lệ) và 13.467 mutant, đóng thành 12 gói dữ liệu (Bảng~\ref{tab:subjects}).
 Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và chạy tất định.
 Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}): định nghĩa MR, sinh cặp test, thu độ phủ từng bên, sinh mutant, chạy kill matrix, rồi kiểm định và đóng gói.

@@ -1,6 +1,6 @@
 % 03-benchmark / 5-mutants-and-kills — Bước 4–5 (tiếp Mục III-C "Độ phủ, mutant và kill matrix" của main.pdf)
 % Người phụ trách: Nhóm 1 (Trang)
-% Khung: bản main.pdf. Bổ sung từ PR #15: tập toán tử, sinh hết hay lấy mẫu, kill_matrix_strict, ô kill không tái hiện,
+% Khung: bản main.pdf. Số mutant bị kill theo code/experiments/outputs/table3_subjects_12pkg.md (Chi, 07182cb). Bổ sung từ PR #15: tập toán tử, sinh hết hay lấy mẫu, kill_matrix_strict, ô kill không tái hiện,
 %   mutant tối thiểu (code/experiments/outputs/mutant_kill_stats.md; runs/2026-12-03_robustness_mutant_bias/summary.json, cột subsuming).
 % Mutant tối thiểu / bị kill: grep 53/368 = 14%, tcas 36/49 = 73%; SQLite 39/88, DuckDB 30/81 (strict).
 % Ước tính mutant được chạy tới: 681/2.000 x 19.361 ≈ 6.592; 574/1.995 x 14.363 ≈ 4.132.
@@ -19,7 +19,9 @@ Sinh thêm mutant không loại được hai giới hạn: tập mutant chỉ đ
 
 \textit{Kill matrix.}
 Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
-Đáp án mặc định (\texttt{kill\_matrix\_strict}) không tính ô có crash hoặc timeout, vì 25\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này; số mutant bị kill vì vậy giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 81 (DuckDB).
+Đáp án mặc định không tính ô có crash, vì 25\% (SQLite) và 34\% (DuckDB) số mutant bị kill chỉ nhờ các ô này; số mutant bị kill vì vậy giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 82 (DuckDB).
+Ở Z3 và CVC4, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
+\TODO{Bảng~\ref{tab:subjects} chỉ loại ô crash (DuckDB 82); \texttt{kill\_matrix\_strict} của loader loại cả ô timeout (DuckDB 81). Nhóm chốt một định nghĩa và dùng thống nhất ở Mục IV--VI.}
 Các ô kill của SQLite và DuckDB được chạy lại bằng Mull không dùng fork-server, và lần lượt 2.869 và 2.015 ô không tái hiện được bị loại; chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô.
 \TODO{Chi xác nhận 2.015 ô của DuckDB bị loại vì chạy lại không tái hiện (như SQLite); số 2.185/2.200 lấy từ bản main.pdf, chưa có script nguồn.}
 Vì trên hệ thống lớn chỉ 20--34\% mutant được cặp nào đó chạy tới (SIR và grep: 92--100\%), mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}).
