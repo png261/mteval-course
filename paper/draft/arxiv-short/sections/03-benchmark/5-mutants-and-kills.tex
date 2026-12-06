@@ -16,8 +16,8 @@ Hai tầng quy mô vì vậy dùng hai tập toán tử khác nhau; khi so sánh
 \textit{Kill matrix.}
 Mỗi mutant được chạy với mọi cặp test hợp lệ, tức các cặp thoả MR trên chương trình gốc; cả hai bên $t_a$ và $t_b$ đều chạy trên mutant.
 Ô (mutant, cặp) là \emph{kill} khi đầu ra của hai bên vi phạm MR; crash và timeout của từng bên được ghi riêng (\texttt{crashes}, \texttt{timedout} trong \texttt{mutants\_all.json}).
-Trên DBMS, một ô có thể vừa là kill vừa là crash: 25\% mutant bị kill của SQLite và 34\% của DuckDB chỉ bị kill qua các ô như vậy.
-Vì crash ở một bên cũng làm đầu ra khác đi, chúng tôi công bố thêm \texttt{kill\_matrix\_strict}, trong đó các ô có crash bị loại; theo đó số mutant bị kill giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 82 (DuckDB), còn ba chương trình SIR không đổi (121, 89, 49).
+Trên DBMS, một ô có thể vừa là kill vừa là crash hoặc timeout: 25\% mutant bị kill của SQLite và 35\% của DuckDB chỉ bị kill qua các ô như vậy.
+Vì crash ở một bên cũng làm đầu ra khác đi, chúng tôi công bố thêm \texttt{kill\_matrix\_strict}, trong đó các ô có crash hoặc timeout bị loại; theo đó số mutant bị kill giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 81 (DuckDB), còn ba chương trình SIR không đổi (121, 89, 49).
 Để kill matrix lặp lại được, mọi ô kill của SQLite được chạy lại bằng Mull không dùng fork-server, và 2.869/43.739 ô không tái hiện được bị loại.
 \TODO{DuckDB: \texttt{subject\_meta.json} ghi 2.015 ô kill bị loại (291 còn 125 mutant bị kill), cần hỏi lý do trước khi viết.}
 Khi chạy lại một mẫu 200 ô (seed 2026, nửa kill, nửa sống) của mỗi gói, 195--200 ô cho cùng kết quả.
@@ -25,7 +25,7 @@ Khi chạy lại một mẫu 200 ô (seed 2026, nửa kill, nửa sống) của 
 \textit{Mutant được chạy tới và mutant dư thừa.}
 Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant nằm trên dòng mã mà ít nhất một cặp chạy qua, so với 92--96\% ở SIR; vì vậy với DBMS chúng tôi tính mutation score trên các mutant được chạy tới (\texttt{MS\_mt\_rel}).
 Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
-Chỉ 17--73\% mutant bị kill (strict) là mutant tối thiểu~\cite{papadakis2016threats}: 39/88 (SQLite), 30/82 (DuckDB), 58/121 (replace), 15/89 (tot\_info) và 36/49 (tcas).
+Chỉ 17--73\% mutant bị kill (strict) là mutant tối thiểu~\cite{papadakis2016threats}: 39/88 (SQLite), 30/81 (DuckDB), 58/121 (replace), 15/89 (tot\_info) và 36/49 (tcas).
 Mutant dư thừa làm một lỗi được đếm nhiều lần và có thể đổi thứ hạng các tiêu chí, nên chúng tôi đề xuất báo cáo kết quả trên cả tập mutant đầy đủ và tập mutant tối thiểu (Mục~\ref{sec:discussion}).
 \TODO{Nhóm 2 xác nhận Mục V có báo cáo song song hai tập mutant không; nếu không, đổi câu này thành hạn chế ở Mục VI.}
 \TODO{Chưa lọc mutant tương đương (trường \texttt{equivalent} đang là null). Nhóm cần chốt: tính sẵn cờ mutant tối thiểu trong gói, hay để script tính.}
