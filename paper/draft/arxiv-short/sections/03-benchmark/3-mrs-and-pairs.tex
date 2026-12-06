@@ -1,24 +1,26 @@
 % 03-benchmark / 3-mrs-and-pairs — Bước 1–2
-% Người phụ trách: Nhóm 1
+% Người phụ trách: Nhóm 1 (Trang)
+% Số liệu: code/experiments/run_pair_stats.py -> code/experiments/outputs/pair_stats.md (5 gói v1, Zenodo 24424157).
+% MR, nguồn MR, pool và cách chia bộ test: mr_spec.json, README.md và subject_meta.json (mrs_text, runtime.pool, runtime.suite_split) của từng gói.
 \subsection{Quan hệ biến hình và sinh cặp test}
 \label{sec:mrs}
-\begin{tomtat}
-\textbf{Mục tiêu:} mô tả MR của từng nhóm hệ thống và cách sinh cặp $(t_a, t_b)$, đủ để người khác sinh lại.\\
-\textbf{Độ dài:} $\approx$ 0,2 trang, 2 đoạn (có thể kèm bảng nhỏ MR).
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ1 -- DBMS:} 6 MR từ SQLancer: NoREC (truy vấn tối ưu vs.\ không tối ưu) \cite{rigger2020norec} và các biến thể TLP (WHERE, HAVING, aggregate, \ldots) \cite{rigger2020tlp}; mỗi MR 1 câu: biến đổi input và quan hệ đầu ra.
-  \item \textit{Đ2 -- SIR:} 3 MR cho mỗi chương trình (hoán vị, tương đương cú pháp, \ldots): nêu từng MR 1 câu.
-  \item \textit{Đ3 -- Sinh cặp:} công cụ, seed, số cặp sinh ra và số cặp hợp lệ (vd.\ DuckDB 6.000/5.990; tcas 4.089/4.082); lý do loại cặp (chạy lỗi trên bản gốc, hai input giống hệt).
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{mr\_spec.json}, \texttt{pairs.json}, \texttt{clean.json} trong từng gói Zenodo; số cặp hợp lệ: bảng v1-preview trong \texttt{code/README.md}.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Cảnh báo P3 (MR mất cân bằng) và P7 (hai input giống hệt) của audit: báo cáo nếu có.
-\end{itemize}
-\textbf{Xong khi:} mỗi MR có tên, biến đổi input, quan hệ đầu ra; số cặp khớp Bảng~\ref{tab:subjects}.
-\end{tomtat}
+\textit{DBMS.}
+SQLite và DuckDB dùng sáu MR của SQLancer, giống artifact của Ba và cộng sự~\cite{ba2026mc}.
+Năm MR thuộc TLP~\cite{rigger2020tlp}: một truy vấn $Q$ được tách theo vị từ $p$ thành ba phần $p$, \texttt{NOT}~$p$ và $p$~\texttt{IS NULL}, và kết quả gộp của ba phần phải bằng kết quả của $Q$.
+Năm biến thể khác nhau ở chỗ tách: mệnh đề \texttt{WHERE}, \texttt{GROUP BY}, \texttt{HAVING}, \texttt{DISTINCT} (so sánh như tập hợp) và hàm gộp (ghép các giá trị gộp từng phần).
+MR thứ sáu là NoREC~\cite{rigger2020norec}: số dòng của \texttt{SELECT COUNT(*) \ldots WHERE}~$p$, chạy có tối ưu, phải bằng \texttt{SUM((}$p$\texttt{) IS TRUE)} trên truy vấn tương đương không được tối ưu.
+Cặp test được lấy từ một pool do SQLancer (commit \texttt{e3fbde0d}) sinh trên một cơ sở dữ liệu ngẫu nhiên với 100.000 truy vấn, rồi chia thành 10 bộ test, mỗi bộ 100 cặp cho mỗi MR, bằng script lấy mẫu của artifact; mỗi hệ thống có 6.000 cặp.
+Pool không có seed cố định, giống artifact, nên không sinh lại được đúng từng truy vấn; vì vậy gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).
+
+\textit{Chương trình SIR.}
+Mỗi chương trình có ba MR, lấy từ Xie và cộng sự \TODO{trích dẫn Xie, Wong, Chen, Xu, IST 55(5) 2013, Mục 4.1.3}; mọi MR yêu cầu đầu ra giống nhau, trừ tot\_info.
+Với tcas, ba MR đổi các độ cao (\texttt{Own\_Tracked\_Alt} và \texttt{Other\_Tracked\_Alt}), các khoảng cách tách (\texttt{Up\_Separation} và \texttt{Down\_Separation}) hoặc \texttt{Alt\_Layer\_Value} mà vẫn giữ các điều kiện quyết định lời khuyên tránh va chạm.
+Với replace, ba MR viết lại mẫu theo cách cùng nghĩa: mở rộng hoặc hoán vị một biểu thức trong ngoặc vuông, đưa ký tự đơn vào ngoặc vuông, và thay ký tự thoát bằng dạng ngoặc vuông.
+Với tot\_info, ba MR nhân đôi toàn bộ file input, nhân đôi một bảng, hoặc nhân mọi giá trị của một bảng với $k$; đầu ra follow-up phải thay đổi theo đúng quan hệ tương ứng.
+Input nguồn là các test sẵn có của SIR; mỗi test cho tối đa một cặp với mỗi MR, nên số cặp khác nhau giữa các MR (ví dụ replace có 1.308, 1.149 và 550 cặp).
+Các cặp của mỗi MR được xáo trộn có seed rồi chia thành 10 bộ test, mỗi bộ 100 cặp, hoặc một phần mười số cặp khi MR có ít hơn 1.000 cặp (43--54 cặp ở tot\_info và ở MR thứ ba của replace).
+
+\textit{Cặp hợp lệ.}
+Mỗi cặp được chạy trên chương trình gốc; cặp vi phạm MR hoặc chạy lỗi ngay trên bản gốc bị đánh dấu không hợp lệ và loại khỏi kill matrix.
+Số cặp không hợp lệ nhỏ: 0 ở SQLite, 10 ở DuckDB (đều thuộc MR hàm gộp), 10 ở replace, 4 ở tot\_info và 7 ở tcas; không có cặp nào có hai input giống hệt nhau.

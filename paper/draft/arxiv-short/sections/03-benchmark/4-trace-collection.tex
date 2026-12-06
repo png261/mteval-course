@@ -1,25 +1,21 @@
 % 03-benchmark / 4-trace-collection — Bước 3: độ phủ từng bên
-% Người phụ trách: Nhóm 1
+% Người phụ trách: Nhóm 1 (Trang)
+% Số liệu: code/experiments/run_trace_stats.py -> code/experiments/outputs/trace_stats.md (5 gói v1, Zenodo 24424157);
+%   công cụ và timeout: subject_meta.json (toolchain.coverage, runtime.side_timeout_s); kích thước gói nén: Zenodo.
+% Ghi chú: tcas 93% là chỉ theo dòng, trên mọi cặp hợp lệ; audit (C5, Mục sec:quality) ra 91% vì đòi giống cả số lần thực thi
+%   và chỉ xét một mẫu cặp đều (SAMPLE_PAIRS = 300 trong mteval/dataset/quality.py).
 \subsection{Thu thập độ phủ từng bên}
 \label{sec:collection}
-\begin{tomtat}
-\textbf{Mục tiêu:} chi tiết Bước 3: cách đo độ phủ cho từng bên của cặp test.\\
-\textbf{Độ dài:} $\approx$ 0,15 trang, 1--2 đoạn.
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ1 -- Độ phủ:} build instrument (gcov hoặc LLVM \texttt{trace-pc}: ghi đúng công cụ đã dùng cho từng hệ thống); với mỗi cặp, chạy $t_a$ và $t_b$ riêng và lưu dòng, nhánh, hàm, hit count cho \emph{từng bên} (mảng $n_{\text{pairs}}\times 2\times n_{\text{elements}}$).
-  \item \textit{Đ2 -- Chi phí:} thời gian chạy và dung lượng dữ liệu độ phủ mỗi hệ thống (vd.\ kích thước gói: SQLite 412 MB, DuckDB 428 MB).
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{code/docs/DATASET\_SPEC.md} (định dạng), \texttt{code/docs/QUALITY\_GATE.md} (G5, G7, G8, G9, G10), cột "Killed"/"Reached" của bảng v1-preview trong \texttt{code/README.md}.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Đề cương ghi "lọc mutant tương đương bằng TCE" và "$>$99\% kill được xác minh lại": không thấy trong QUALITY\_GATE.md. Chỉ viết nếu tìm thấy script/log chứng minh.
-  \item DBMS: 25\% (SQLite) và 35\% (DuckDB) mutant bị kill phụ thuộc vào ô crash (cảnh báo G5) $\Rightarrow$ phải nói rõ dùng \texttt{kill\_matrix\_strict}.
-  \item Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant được cặp nào đó chạy tới (G9) $\Rightarrow$ dùng \texttt{MS\_mt\_rel}.
-\end{itemize}
-\textbf{Xong khi:} người đọc biết chính xác một ô của kill matrix nghĩa là gì và lấy từ lần chạy nào.
-\end{tomtat}
+\textit{Cách đo.}
+Mọi hệ thống được build với gcc~11.4 \texttt{-O0 --coverage} và đọc độ phủ bằng gcovr~6.0.
+Với mỗi cặp, $t_a$ và $t_b$ được chạy riêng trên bản build này, và độ phủ được lưu cho \emph{từng bên}: các dòng, nhánh (từng hướng rẽ) và hàm được chạy qua, cùng số lần thực thi của từng dòng và từng nhánh (\texttt{elements.npz}).
+Tập phần tử được đo là các dòng thực thi được trong mã của hệ thống: \texttt{sqlite3.c} và \texttt{shell.c} với SQLite, thư mục \texttt{src/} với DuckDB như cấu hình của artifact~\cite{ba2026mc}, và toàn bộ file nguồn với SIR.
+Mỗi bên có giới hạn thời gian 600~giây với DBMS và 2--5~giây với SIR.
+Khi nạp, dữ liệu được dựng thành mảng $n_{\text{cặp}} \times 2 \times n_{\text{phần tử}}$, nên mọi cách đo ở Mục~\ref{sec:framework} đều tính được từ cùng một nguồn: hợp hai bên cho độ phủ truyền thống, hiệu đối xứng cho MC, và số lần thực thi cho các cách đo theo tần suất.
+
+\textit{Đặc điểm dữ liệu.}
+Trung bình mỗi bên chạy qua 18,6\% (SQLite) đến 73,5\% (tot\_info) số dòng, nhưng phần dòng chỉ một bên chạy qua rất nhỏ: 0,36--0,72\% ở DBMS, tcas và tot\_info, và 4,90\% ở replace.
+Ở tcas và tot\_info, lần lượt 93\% và 96\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng; với những cặp này, MC theo dòng bằng 0 dù độ phủ truyền thống vẫn tăng.
+Dữ liệu độ phủ chiếm phần lớn dung lượng gói: \texttt{elements.npz} là 604~MB với SQLite và 940~MB với DuckDB (gói nén 582~MB và 666~MB), so với dưới 12~MB ở mỗi chương trình SIR.
+\TODO{Thêm thời gian thu độ phủ mỗi hệ thống nếu có log của lần build gói; gói hiện không ghi số này.}

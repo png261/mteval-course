@@ -1,30 +1,26 @@
 % 03-benchmark / 2-construction — phương pháp xây dựng dataset (tổng quan quy trình)
-% Người phụ trách: Nhóm 1
+% Người phụ trách: Nhóm 1 (Trang)
+% Nguồn: README.md và subject_meta.json (toolchain, runtime, kill_stability) của 5 gói v1 trên Zenodo 24424157;
+%   tên file theo bảng "Files" trong README của từng gói (không theo danh sách 16 file của DATASET_SPEC.md).
 \subsection{Phương pháp xây dựng dataset}
 \label{sec:construction}
-\begin{tomtat}
-\textbf{Mục tiêu:} mô tả \emph{quy trình} tạo dataset từ đầu đến cuối, đủ rõ để người khác tạo thêm gói mới cùng chuẩn (tương ứng RCAEval §3.3 "Telemetry Data Collection Process").\\
-\textbf{Độ dài:} $\approx$ 0,3 trang: 1 đoạn tiêu chí chọn + danh sách 6 bước (mỗi bước 1--2 câu) + Hình~\ref{fig:overview}. Chi tiết từng bước ở III-C đến III-F.
 
-\textbf{Dàn ý:}
+\textit{Tiêu chí chọn hệ thống.}
+(a)~Hệ thống đã có MR được công bố và dùng trong thực tế: SQLancer cho DBMS~\cite{rigger2020tlp,rigger2020norec} và MR của các nghiên cứu MT trước cho chương trình SIR.
+(b)~Build được bằng toolchain C/C++ có đo độ phủ (gcc và gcovr) và chạy được Mull~\cite{denisov2018mull}.
+(c)~Cùng nhau phủ nhiều thể loại và quy mô (Bảng~\ref{tab:subjects}).
+(d)~Kết quả chạy lặp lại được, và độ lặp lại này được đo chứ không chỉ giả định (Bước~5).
+\TODO{Thêm trích dẫn cho MR của SIR (Xie và cộng sự, IST 2013) và cho SIR; hai bài chưa có trong references/ và references.bib.}
+
+\textit{Quy trình.}
+Mỗi gói được tạo qua sáu bước (Hình~\ref{fig:overview}); toàn bộ chạy trong ảnh Docker cố định, và mã băm của ảnh được ghi trong \texttt{subject\_meta.json}.
 \begin{enumerate}
-  \item \textit{Tiêu chí chọn hệ thống} (3--4 tiêu chí, mỗi tiêu chí 1 câu): (a) đã có MR được công bố và dùng thực tế (SQLancer cho DBMS, MR trong nghiên cứu MT cho SIR); (b) build được bằng toolchain C/C++ có instrument (gcov/LLVM) và Mull; (c) phủ nhiều thể loại và quy mô (Bảng~\ref{tab:subjects}); (d) chạy tất định để kill matrix lặp lại được.
-  \item \textit{Bước 1 -- Định nghĩa MR:} chọn MR, viết đặc tả và oracle chạy được (\texttt{mr\_spec.json}) $\rightarrow$ III-C.
-  \item \textit{Bước 2 -- Sinh cặp test:} sinh input nguồn, áp biến đổi MR để có follow-up, gắn nhãn MR (\texttt{pairs.json}); loại cặp không hợp lệ (\texttt{clean.json}) $\rightarrow$ III-C.
-  \item \textit{Bước 3 -- Thu độ phủ từng bên:} build bản instrument, chạy riêng $t_a$ và $t_b$, lưu dòng/nhánh/hàm/hit count (\texttt{elements.npz}) $\rightarrow$ III-D.
-  \item \textit{Bước 4 -- Sinh và lấy mẫu mutant:} Mull trên mã nguồn, lấy mẫu, ghi vị trí và toán tử (\texttt{mutants\_all.json}) $\rightarrow$ III-E.
-  \item \textit{Bước 5 -- Chạy kill matrix:} chạy mọi cặp trên mọi mutant, so oracle MR, ghi kill/crash/timeout; tính \texttt{kill\_matrix\_strict} và mutant tối thiểu $\rightarrow$ III-E.
-  \item \textit{Bước 6 -- Kiểm định và đóng gói:} \texttt{mteval dataset audit}, ghi \texttt{MANIFEST.sha256}, xuất bản Zenodo $\rightarrow$ III-F.
-  \item \textit{Câu chốt:} cùng một quy trình cho mọi thể loại và quy mô; chỉ Bước 1--2 phụ thuộc vào miền.
+  \item \emph{Định nghĩa MR.} Chọn MR từ tài liệu, ghi mô tả, nguồn và quan hệ đầu ra dùng làm oracle (\texttt{mr\_spec.json}) (Mục~\ref{sec:mrs}).
+  \item \emph{Sinh cặp test.} Sinh input nguồn và áp biến đổi của MR để có input follow-up; mỗi cặp gắn nhãn MR và bộ test (\texttt{pairs.json}).
+  Cặp nào vi phạm MR ngay trên chương trình gốc bị đánh dấu không hợp lệ (\texttt{clean.json}) (Mục~\ref{sec:mrs}).
+  \item \emph{Thu độ phủ từng bên.} Build bản có đo độ phủ (gcc~11.4 \texttt{-O0 --coverage}, gcovr~6.0), chạy riêng $t_a$ và $t_b$, rồi lưu dòng, nhánh, hàm và số lần thực thi của từng bên (\texttt{elements.npz}) (Mục~\ref{sec:collection}).
+  \item \emph{Sinh và chọn mutant.} Sinh mutant bằng Mull~0.34.2 trên clang-15, rồi chọn tập mutant sẽ chạy và ghi cách chọn (\texttt{population.json}, \texttt{mutants\_all.json}) (Mục~\ref{sec:kills}).
+  \item \emph{Chạy kill matrix.} Chạy mọi cặp hợp lệ trên từng mutant, so đầu ra với quan hệ của MR, ghi kill, crash và timeout; chạy lại một mẫu 200 ô để đo độ lặp lại (Mục~\ref{sec:kills}).
+  \item \emph{Kiểm định và đóng gói.} Chạy \texttt{mteval dataset audit}, ghi giá trị tham chiếu để người dùng tự kiểm tra lại (\texttt{expected\_metrics.json}) và mã SHA-256 của mọi file (\texttt{MANIFEST.sha256}), rồi xuất bản lên Zenodo (Mục~\ref{sec:quality}).
 \end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{code/docs/DATASET\_SPEC.md} (file đầu ra mỗi bước), \texttt{code/docs/QUALITY\_GATE.md}, script build/publish trong \texttt{code/tools/}; \texttt{code/docs/DATASET\_TEMPLATE.md}, \texttt{LARGE\_BENCHMARK.md}, \texttt{DATASET\_QUALITY\_PLAN.md} nếu có mô tả quy trình.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Ghi đúng công cụ, phiên bản và commit của từng hệ thống (giống Ba et al.\ ghi phiên bản SQLite 3.29.0, DuckDB commit \ldots); lấy từ \texttt{subject\_meta.json} (provenance/toolchain, cảnh báo V1 nếu thiếu).
-  \item Đề cương nhắc lọc mutant tương đương bằng TCE: chỉ viết vào Bước 4 nếu có script/log chứng minh.
-\end{itemize}
-\textbf{Xong khi:} mỗi bước có đầu vào, công cụ, đầu ra (tên file) và mục chi tiết tương ứng.
-\end{tomtat}
+Quy trình giống nhau cho mọi thể loại và quy mô: chỉ Bước~1 và~2 phụ thuộc vào miền của hệ thống, các bước còn lại dùng chung công cụ.

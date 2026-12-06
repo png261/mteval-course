@@ -1,20 +1,21 @@
 % 03-benchmark / 7-extensibility-license
-% Người phụ trách: Nhóm 1
+% Người phụ trách: Nhóm 1 (Trang)
+% Nguồn: CONTRIBUTING.md ("Add an adequacy metric"), code/docs/QUALITY_GATE.md, LICENSE (Apache-2.0),
+%   code/mteval/data/catalog.json (release v1-preview, zenodo_state), subject_meta.json của 5 gói v1
+%   (system.license, data_license, package_version 1.1.0 ở DBMS / 1.2.0 ở SIR).
+% Không dựa vào DATASET_TEMPLATE.md / "mteval dataset validate": template đòi các file (pairs.jsonl, outputs.npz,
+%   distances.npz, mutant_subsumption.json...) mà gói v1 không có; audit mới là kiểm tra đang dùng.
 \subsection{Khả năng mở rộng, giấy phép và bảo trì}
 \label{sec:license}
-\begin{tomtat}
-\textbf{Mục tiêu:} cho người đọc biết cách thêm hệ thống/cách đo và điều kiện sử dụng.\\
-\textbf{Độ dài:} 3--4 câu.
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item Thêm hệ thống: đóng gói theo DATASET\_SPEC rồi chạy audit; thêm cách đo: một class với \texttt{@register\_metric} và khai báo nguồn (bài gốc, faithful/adapted).
-  \item Giấy phép: mã nguồn Apache-2.0 (file LICENSE); dữ liệu \TODO{CC-BY-4.0?}; lưu trữ Zenodo có DOI và \texttt{MANIFEST.sha256}.
-  \item Bảo trì: phiên bản dataset (v1-preview $\rightarrow$ v1), changelog.
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{CONTRIBUTING.md}, \texttt{code/AGENTS.md} (quy trình thêm metric), \texttt{LICENSE}.
-\end{itemize}
-\textbf{Xong khi:} giấy phép dữ liệu được nhóm chốt.
-\end{tomtat}
+\textit{Mở rộng.}
+Thêm một hệ thống là chạy lại sáu bước ở Mục~\ref{sec:construction}: chỉ Bước~1 và~2 cần viết riêng cho miền mới, gói được tạo ra phải có các file ở Mục~\ref{sec:quality}, qua audit không có lỗi, rồi được thêm vào danh mục gói của MTEval.
+Thêm một cách đo là viết một class con của \texttt{BaseAdequacyMetric} với \texttt{@register\_metric}, kèm khai báo nguồn bắt buộc: bài báo gốc, cách cài đặt (đúng như bài hay đã điều chỉnh) và đã đối chiếu với gì; bộ test của dự án từ chối cách đo không khai báo nguồn.
+
+\textit{Giấy phép và lưu trữ.}
+Mã nguồn MTEval dùng giấy phép Apache-2.0; dữ liệu dự kiến dùng CC-BY-4.0 \TODO{nhóm chốt giấy phép dữ liệu; \texttt{subject\_meta.json} hiện ghi ``proposed CC-BY-4.0 (pending team decision)''}.
+Mỗi gói ghi giấy phép của hệ thống gốc: mã SQLite (public domain) được kèm trong gói, còn mã và file input gốc của SIR không được phân phối lại: gói chỉ chứa phần do MTEval sinh, và \texttt{fetch\_inputs.sh} tải bản SIR từ một bản sao công khai rồi kiểm tra SHA-256.
+Các gói được lưu trên Zenodo với \texttt{MANIFEST.sha256} để kiểm tra toàn vẹn \TODO{bản lưu 24424157 (v1-preview) hiện là bản nháp chưa công bố, DOI chưa truy cập công khai được; cập nhật khi công bố}.
+
+\textit{Bảo trì.}
+Mỗi gói có số phiên bản riêng (hiện là 1.1.0 với DBMS và 1.2.0 với SIR), và các thay đổi của mã được ghi trong \texttt{CHANGELOG.md}; bản v1-preview sẽ thành v1 khi các gói đã được audit và công bố.

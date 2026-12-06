@@ -1,8 +1,9 @@
 % Table — Hệ thống trong MTEval, theo thể loại và quy mô (Mục III-A). Gộp bảng phân loại + bảng thống kê để tiết kiệm chỗ.
-% Người phụ trách: Nhóm 1
-% Nguồn: code/experiments/outputs/table1_benchmark_census.md (sinh bởi run_paper_tables.py). Không nhập tay.
-% Hàng = 5 gói v1-preview, nhóm theo tầng quy mô rồi thể loại. Hệ thống dự kiến chỉ nêu trong dòng chú thích cuối bảng.
-% LOC: đo bằng cloc trên đúng phiên bản dùng (census đang ghi số làm tròn 150.000 / 250.000).
+% Người phụ trách: Nhóm 1 (Trang)
+% Nguồn: code/experiments/run_subject_table.py -> code/experiments/outputs/table_subjects.tex (5 gói v1, Zenodo 24424157, tải 06/12/2026). Không nhập tay.
+% Dòng thực thi: số dòng thực thi được theo gcov trên đúng phiên bản dùng (elements_meta.json, n_line);
+%   SQLite = sqlite3.c + shell.c, DuckDB = src/. LOC đo bằng cloc chưa có (xem TODO trong 1-subjects.tex).
+% #Kill: số mutant bị kill trong kill matrix strict (bỏ ô có crash), xem Mục III-E.
 \begin{table}[t]
   \centering
   \caption{Hệ thống trong \mteval{} theo quy mô và thể loại.}
@@ -11,15 +12,16 @@
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{lllrrrrr}
     \toprule
-    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Killed \\
+    Quy mô & Hệ thống & Thể loại & Dòng thực thi & \#MR & \#Cặp & \#Mutant & \#Kill \\
     \midrule
-    Lớn  & SQLite    & DBMS (C)        & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-         & DuckDB    & DBMS (C++)      & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    Lớn & SQLite & DBMS (C) & 76.248 & 6 & 6.000 & 2.000 & 88 \\
+     & DuckDB & DBMS (C++) & 88.626 & 6 & 5.990 & 1.995 & 81 \\
     \midrule
-    Nhỏ  & replace   & Xử lý chuỗi     & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-         & tot\_info & Số/thống kê     & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
-         & tcas      & Logic điều khiển & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    Nhỏ & replace & Xử lý chuỗi (C) & 255 & 3 & 2.997 & 303 & 121 \\
+     & tot\_info & Số/thống kê (C) & 125 & 3 & 1.459 & 221 & 89 \\
+     & tcas & Logic điều khiển (C) & 65 & 3 & 4.082 & 87 & 49 \\
     \bottomrule
-    \multicolumn{8}{l}{\footnotesize Dự kiến mở rộng: grep (xử lý chuỗi, trung bình), Z3/CVC4 (SMT solver, lớn), TVM (trình biên dịch DL, lớn).}
+    \multicolumn{8}{l}{\footnotesize \#Cặp: cặp test hợp lệ. \#Kill: mutant bị kill trong kill matrix strict (Mục~\ref{sec:kills}).}\\
+    \multicolumn{8}{l}{\footnotesize Dự kiến mở rộng: grep (xử lý chuỗi), Z3/CVC4 (SMT solver), TVM (trình biên dịch DL).}
   \end{tabular}}
 \end{table}
