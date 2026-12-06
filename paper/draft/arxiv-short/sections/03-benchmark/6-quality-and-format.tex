@@ -6,7 +6,7 @@
 \subsection{Kiểm định, định dạng và giấy phép}
 \label{sec:quality}
 {\color{blue}
-Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.
+Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
 \textcolor{green!50!black}{Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
 Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
 Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói\textcolor{green!50!black}{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}.
