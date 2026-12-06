@@ -1,11 +1,9 @@
-% 03-benchmark / 4-trace-collection — Bước 3 (đầu Mục III-C của main.pdf: độ phủ, mutant và kill matrix)
-% Người phụ trách: Nhóm 1 (Trang)
-% Bổ sung từ PR #15: 93%/96% cặp ở tcas/tot_info có hai bên cùng dòng (trace_stats.md, mọi cặp hợp lệ;
-%   audit C5 ra 91% ở tcas vì đòi giống cả số lần thực thi, trên mẫu 300 cặp).
+% 03-benchmark / 4-trace-collection (đầu Mục III-C của main.pdf). Xanh dương: nguyên văn main.pdf (Chi). Xanh lá: Trang bổ sung
+%   (93%/96%: code/experiments/outputs/trace_stats.md, mọi cặp hợp lệ; audit C5 ra 91% ở tcas vì so cả số lần thực thi trên mẫu 300 cặp).
 \subsection{Độ phủ, mutant và kill matrix}
 \label{sec:collection}
 \label{sec:kills}
 
-Hai bên $t_a$, $t_b$ của mỗi cặp được chạy riêng trên bản build có gcov (\texttt{-O0 --coverage}), ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi của từng dòng.
-Vì độ phủ được lưu cho \emph{từng bên} của \emph{từng cặp}, mọi cách đo ở Mục~\ref{sec:bg-criteria} đều tính được mà không phải chạy lại chương trình.
-Dữ liệu cũng cho thấy giới hạn của các cách đo vi sai: ở tcas và tot\_info, 93\% và 96\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng, nên MC theo dòng bằng 0 trên các cặp này dù độ phủ truyền thống vẫn tăng.
+\chiblue{Hai bên $t_a$, $t_b$ của mỗi cặp được chạy riêng trên bản build có gcov, ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi của từng dòng.
+Vì độ phủ được lưu cho \emph{từng bên} của \emph{từng cặp}, mọi cách đo ở Mục~\ref{sec:bg-criteria} đều tính được mà không phải chạy lại chương trình.}
+\trangadd{Dữ liệu cũng cho thấy giới hạn của các cách đo vi sai: ở tcas và tot\_info, 93\% và 96\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng, nên MC theo dòng bằng 0 trên các cặp này dù độ phủ truyền thống vẫn tăng.}

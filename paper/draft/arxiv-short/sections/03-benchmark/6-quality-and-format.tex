@@ -1,18 +1,15 @@
-% 03-benchmark / 6-quality-and-format — Bước 6 (Mục III-D của main.pdf: kiểm định, định dạng và giấy phép)
-% Người phụ trách: Nhóm 1 (Trang)
-% Khung: bản main.pdf. Bổ sung từ PR #15: lỗi/cảnh báo của audit và kết quả audit chạy lại
-%   (code/experiments/outputs/audit_summary.md, 5 gói v1, 06/12), giấy phép SIR, phiên bản gói.
+% 03-benchmark / 6-quality-and-format (Mục III-D của main.pdf). Xanh dương: nguyên văn main.pdf (Chi). Xanh lá: Trang bổ sung
+%   (cảnh báo audit: code/experiments/outputs/audit_summary.md, 5 gói v1, 06/12; giấy phép: subject_meta.json).
 \subsection{Kiểm định, định dạng và giấy phép}
 \label{sec:quality}
 \label{sec:license}
 
-Mỗi gói đã công bố được kiểm tra tự động bằng \texttt{mteval dataset audit}: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ và mutant được chạy tới, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.
-\TODO{Nhóm 1 mới chạy lại audit đầy đủ trên 5 gói v1-preview (0 lỗi); cần chạy lại trên 7 gói còn lại trước khi giữ câu ``cả 12 gói đều đạt''.}
-Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
-Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
-
-Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep không được phân phối lại mà được tải về bằng script kèm gói và kiểm tra SHA-256.
+\chiblue{Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.}
+\trangadd{\TODO{Nhóm 1 mới chạy lại audit đầy đủ (\texttt{mteval dataset audit}) trên 5 gói (0 lỗi); cần chạy lại trên 7 gói còn lại.}
+Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
+\chiblue{Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói}\trangadd{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}\chiblue{.
 Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
-Thêm hệ thống là đóng gói theo định dạng này và qua audit; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}, kèm khai báo bài gốc và mức trung thành với bài gốc.
-Mã nguồn theo giấy phép Apache-2.0; mỗi gói có số phiên bản riêng và mỗi phiên bản dữ liệu có DOI Zenodo riêng.
-\TODO{Chốt giấy phép dữ liệu (\texttt{subject\_meta.json} ghi ``proposed CC-BY-4.0''); bản lưu Zenodo 24424157 còn là bản nháp, DOI chưa truy cập công khai được.}
+Thêm hệ thống là đóng gói theo định dạng này; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}}\trangadd{, kèm khai báo bài gốc và mức trung thành với bài gốc (bộ test của dự án từ chối cách đo không khai báo nguồn)}\chiblue{.
+Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng.}
+\trangadd{\TODO{Chốt giấy phép dữ liệu (\texttt{subject\_meta.json} ghi ``proposed CC-BY-4.0''); bản lưu Zenodo 24424157 còn là bản nháp, DOI chưa truy cập công khai được.}}

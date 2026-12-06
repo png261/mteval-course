@@ -1,14 +1,12 @@
-% 03-benchmark / 3-mrs-and-pairs — Bước 1–2
-% Người phụ trách: Nhóm 1 (Trang)
-% Khung: bản main.pdf. Bổ sung từ PR #15: pool không có seed và thư mục sql/, cách chia bộ test (pair_stats.md, 5 gói v1).
-% 3.459 = 55.092 − 51.633; Z3 3.000 − 2.138 = 862 và CVC4 3.000 − 2.029 = 971 cặp không hợp lệ.
+% 03-benchmark / 3-mrs-and-pairs. Xanh dương: nguyên văn main.pdf (Chi). Xanh lá: Trang bổ sung
+%   (pool không seed và thư mục sql/: subject_meta.json của gói DBMS; 1.833 = (3.000 − 2.138) + (3.000 − 2.029), table3_subjects_12pkg.md).
 \subsection{Quan hệ biến hình và sinh cặp test}
 \label{sec:mrs}
 
-Bốn hệ thống lớn dùng cặp test và harness từ artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
-SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR: NoREC~\cite{rigger2020norec} so một truy vấn với dạng tương đương mà DBMS không tối ưu được, và năm biến thể TLP~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$, $p$~\texttt{IS NULL} rồi so hợp các kết quả với kết quả gốc.
-Pool truy vấn của SQLancer không có seed cố định (giống artifact), nên gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).
-Z3 và CVC4 có 3 MR: hai MR \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang} ghép hai công thức cùng thỏa được (hoặc cùng không thỏa được) thành một công thức có cùng kết quả, và SAE thêm ngẫu nhiên giả thiết vào lệnh kiểm tra.
-Bảy chương trình SIR có 3 MR mỗi chương trình~\cite{xie2013slice} và grep có 6 MR~\cite{xie2013slice,cao2013correlation}, sinh từ các test có sẵn của SIR bằng cách viết lại input thành dạng tương đương (vd. mẫu \texttt{[0-9]} thành \texttt{[0123456789]}) hoặc biến đổi input để đầu ra đổi theo cách biết trước.
-Cặp của mỗi MR được xáo trộn có seed rồi chia thành 10 bộ test.
-3.459 cặp vi phạm MR ngay trên chương trình gốc, không tất định hoặc thiếu độ phủ bị loại, phần lớn là cặp SAE (1.833 cặp ở Z3 và CVC4).
+\chiblue{Bốn hệ thống lớn dùng cặp test và harness từ artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
+SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR: NoREC~\cite{rigger2020norec} so một truy vấn với dạng tương đương mà DBMS không tối ưu được, và năm biến thể TLP~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$, $p$~\texttt{IS NULL} rồi so hợp các kết quả với kết quả gốc.}
+\trangadd{Pool truy vấn của SQLancer không có seed cố định (giống artifact), nên gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).}
+\chiblue{Z3 và CVC4 có 3 MR: hai MR \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang} ghép hai công thức cùng thỏa được (hoặc cùng không thỏa được) thành một công thức có cùng kết quả, và SAE thêm ngẫu nhiên giả thiết vào lệnh kiểm tra.
+Bảy chương trình SIR có 3 MR mỗi chương trình~\cite{xie2013slice} và grep có 6 MR~\cite{xie2013slice,cao2013correlation}, sinh từ các test có sẵn của SIR bằng cách viết lại input thành dạng tương đương (vd. mẫu \texttt{[0-9]} thành \texttt{[0123456789]}) hoặc biến đổi input để đầu ra đổi theo cách biết trước.}
+\trangadd{Cặp của mỗi MR được xáo trộn có seed rồi chia thành 10 bộ test.}
+\chiblue{3.459 cặp vi phạm MR ngay trên chương trình gốc, không tất định hoặc thiếu độ phủ bị loại, phần lớn là cặp SAE}\trangadd{ (1.833 cặp ở Z3 và CVC4)}\chiblue{.}

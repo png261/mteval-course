@@ -1,10 +1,15 @@
 % ---------------------------------------------------------------------
-% 3. Bộ dữ liệu MTEval. Khung theo bản main.pdf (12 hệ thống, 06/12), bổ sung từ bản PR #15 (5 gói v1-preview).
-% Số liệu: code/experiments/outputs/ và runs/2026-12-03_robustness_mutant_bias/summary.json (11 gói Zenodo, tải 06/12).
+% 3. Bộ dữ liệu MTEval. Bản review cho Chi (06/12):
+%   \chiblue{...}  = nguyên văn phần chữ xanh của Chi trong main.pdf (06/12, 11:38);
+%   \trangadd{...} = phần Trang bổ sung.
+% Khi chốt bài: đổi hai lệnh dưới thành \newcommand{\chiblue}[1]{#1} và \newcommand{\trangadd}[1]{#1} và bỏ dòng ghi chú review.
 % ---------------------------------------------------------------------
+\newcommand{\chiblue}[1]{{\color{blue}#1}}
+\newcommand{\trangadd}[1]{{\color{green!45!black}#1}}
 \section{Bộ dữ liệu \mteval}
 \label{sec:benchmark}
-\phutrach{Nhóm 1 --- toàn bộ Mục III, Bảng~\ref{tab:subjects}, Hình~\ref{fig:overview}. Giới hạn: $\le$ 1 trang kể cả bảng và hình.}
+
+\noindent{\footnotesize\textit{Ghi chú review:} \chiblue{xanh dương: nội dung của Chi (bản main.pdf)}; \trangadd{xanh lá: phần Trang bổ sung}.}\par\smallskip
 
 \input{sections/03-benchmark/0-overview}
 

@@ -1,33 +1,31 @@
-% 03-benchmark / 5-mutants-and-kills — Bước 4–5 (tiếp Mục III-C "Độ phủ, mutant và kill matrix" của main.pdf)
-% Người phụ trách: Nhóm 1 (Trang)
-% Khung: bản main.pdf. Số mutant bị kill theo code/experiments/outputs/table3_subjects_12pkg.md (Chi, 07182cb). Bổ sung từ PR #15: tập toán tử, sinh hết hay lấy mẫu, kill_matrix_strict, ô kill không tái hiện,
-%   mutant tối thiểu (code/experiments/outputs/mutant_kill_stats.md; runs/2026-12-03_robustness_mutant_bias/summary.json, cột subsuming).
-% Mutant tối thiểu / bị kill: grep 53/368 = 14%, tcas 36/49 = 73%; SQLite 39/88, DuckDB 30/81 (strict).
+% 03-benchmark / 5-mutants-and-kills (tiếp Mục III-C của main.pdf). Xanh dương: nguyên văn main.pdf (Chi). Xanh lá: Trang bổ sung.
+% Nguồn phần xanh lá: code/experiments/outputs/table3_subjects_12pkg.md (Chi, 07182cb: DuckDB 82, Z3 96 / 125 kể cả SAE),
+%   mutant_kill_stats.md (quần thể, ô kill không tái hiện, mutant tối thiểu SQLite/DuckDB),
+%   runs/2026-12-03_robustness_mutant_bias/summary.json (mutant tối thiểu: grep 53/368 = 14%, tcas 36/49 = 73%).
 % Ước tính mutant được chạy tới: 681/2.000 x 19.361 ≈ 6.592; 574/1.995 x 14.363 ≈ 4.132.
-\textit{Sinh mutant.}
-Mutant được sinh bằng Mull~\cite{denisov2018mull}; mỗi mutant thay đúng một vị trí trong mã theo một toán tử (vd. \texttt{>=} thành \texttt{<}), và mỗi lần chạy chỉ bật một mutant.
-Toàn bộ quần thể được chạy cho SIR, grep và Z3 (với grep và Z3, mutant trên dòng không cặp nào chạy qua được ghi là không bị kill); SQLite và DuckDB dùng tập toán tử mặc định của Mull như Ba và cộng sự~\cite{ba2026mc} và mẫu ngẫu nhiên đều 2.000 mutant (seed 2026) từ quần thể 19.361 và 14.363 mutant; 5 mutant của DuckDB làm treo chương trình nên còn 1.995.
+\chiblue{Mutant được sinh bằng Mull~\cite{denisov2018mull}: toàn bộ cho SIR, grep và Z3 (với grep và Z3, mutant trên dòng không cặp nào chạy qua được ghi là không bị kill), và mẫu 2.000 mutant (seed 2026) cho SQLite và DuckDB.}
+\trangadd{SQLite và DuckDB dùng tập toán tử mặc định của Mull như Ba và cộng sự~\cite{ba2026mc}, lấy mẫu ngẫu nhiên đều từ quần thể 19.361 và 14.363 mutant; 5 mutant của DuckDB làm treo chương trình nên còn 1.995.
 Các chương trình SIR dùng tập toán tử đầy đủ (\texttt{cxx\_all}), nên khi so sánh giữa các tầng quy mô cần lưu ý hai tập toán tử khác nhau.
-CVC4 chỉ có 125 mutant trong trình điều khiển dòng lệnh, không mutant nào bị kill, nên chỉ dùng cho các phân tích về độ phủ.
-\TODO{Ghi tập toán tử của grep và Z3, và lý do dùng \texttt{cxx\_all} cho SIR.}
+\TODO{Ghi tập toán tử của grep và Z3, và lý do dùng \texttt{cxx\_all} cho SIR.}}
+\chiblue{CVC4 chỉ có 125 mutant trong trình điều khiển dòng lệnh, không mutant nào bị kill, nên chỉ dùng cho các phân tích về độ phủ.}
 
-\textit{Sinh hết hay lấy mẫu.}
+\trangadd{\textit{Sinh hết hay lấy mẫu.}
 Với một tập toán tử cố định, Mull liệt kê đủ mọi mutant bậc một, nên quần thể mutant là hữu hạn và xác định.
 Mutant không được cặp nào chạy tới thì không thể bị kill, nên chạy hết các mutant được chạy tới cho kết quả như chạy toàn bộ quần thể: ước tính khoảng 6.600 mutant với SQLite và 4.100 với DuckDB, tức khoảng một phần ba quần thể; việc này được để cho bản tiếp theo.
 \TODO{Đối chiếu Gopinath và cộng sự (ISSRE 2015; khoảng 1.000 mutant ngẫu nhiên đủ ước lượng mutation score) rồi thêm vào references/ và references.bib để biện minh cho cỡ mẫu 2.000.}
-Sinh thêm mutant không loại được hai giới hạn: tập mutant chỉ đại diện cho các lỗi mà toán tử mô tả được, và mutant tương đương nói chung không thể xác định hết; phép thử TCE~\cite{papadakis2015tce} loại được một phần mutant tương đương với chi phí thấp nhưng chưa được áp dụng.
+Sinh thêm mutant không loại được hai giới hạn: tập mutant chỉ đại diện cho các lỗi mà toán tử mô tả được, và mutant tương đương nói chung không thể xác định hết; phép thử TCE~\cite{papadakis2015tce} loại được một phần mutant tương đương với chi phí thấp nhưng chưa được áp dụng.}
 
-\textit{Kill matrix.}
-Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
-Đáp án mặc định không tính ô có crash, vì 25\% (SQLite) và 34\% (DuckDB) số mutant bị kill chỉ nhờ các ô này; số mutant bị kill vì vậy giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 82 (DuckDB).
-Ở Z3 và CVC4, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
+\chiblue{Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
+Đáp án mặc định không tính ô có crash, vì 25\% (SQLite) và 34\% (DuckDB) số mutant bị kill chỉ nhờ các ô này; và vì trên hệ thống lớn chỉ 20--34\% mutant được cặp nào đó chạy tới (SIR và grep: 92--100\%), mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}).}
+\trangadd{Số mutant bị kill vì vậy giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 82 (DuckDB).
+Ở Z3 và CVC4, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
 \TODO{Bảng~\ref{tab:subjects} chỉ loại ô crash (DuckDB 82); \texttt{kill\_matrix\_strict} của loader loại cả ô timeout (DuckDB 81). Nhóm chốt một định nghĩa và dùng thống nhất ở Mục IV--VI.}
-Các ô kill của SQLite và DuckDB được chạy lại bằng Mull không dùng fork-server, và lần lượt 2.869 và 2.015 ô không tái hiện được bị loại; chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô.
-\TODO{Chi xác nhận 2.015 ô của DuckDB bị loại vì chạy lại không tái hiện (như SQLite); số 2.185/2.200 lấy từ bản main.pdf, chưa có script nguồn.}
-Vì trên hệ thống lớn chỉ 20--34\% mutant được cặp nào đó chạy tới (SIR và grep: 92--100\%), mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}).
+Trước đó, các ô kill của SQLite và DuckDB đã được chạy lại bằng Mull không dùng fork-server, và lần lượt 2.869 và 2.015 ô không tái hiện được bị loại.
+\TODO{Chi xác nhận 2.015 ô kill của DuckDB bị loại vì chạy lại không tái hiện (như SQLite).}}
+\chiblue{Chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô.}
 
-\textit{Mutant dư thừa.}
+\trangadd{\textit{Mutant dư thừa.}
 Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
 Chỉ 14--73\% mutant bị kill là mutant tối thiểu~\cite{papadakis2016threats} (vd. grep 53/368, tcas 36/49), nên một lỗi có thể bị đếm nhiều lần và thứ hạng các tiêu chí có thể đổi; chúng tôi đề xuất báo cáo kết quả trên cả tập mutant đầy đủ và tập mutant tối thiểu.
-\TODO{Nhóm 2 xác nhận Mục V có báo cáo song song hai tập mutant không; nếu không, đổi câu này thành hạn chế ở Mục VI.}
-Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR; chưa có bước lọc mutant tương đương.
+\TODO{Nhóm 2 xác nhận Mục V có báo cáo song song hai tập mutant không; nếu không, đổi câu này thành hạn chế ở Mục VI.}}
+\chiblue{Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR; chưa có bước lọc mutant tương đương.}
