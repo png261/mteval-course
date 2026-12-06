@@ -1,25 +1,12 @@
 % 03-benchmark / 4-trace-collection — Bước 3: độ phủ từng bên
 % Người phụ trách: Nhóm 1
-\subsection{Thu thập độ phủ từng bên}
+% Nguồn: code/docs/PACKAGE_SCHEMA_v1.md (elements.npz: p_s_line, p_s_hits = floor(log2(count)), p_s_branch, p_s_func;
+%   elements_meta.json: n_line, n_branch, n_func, lines), dung lượng gói: code/README.md (bảng v1-preview).
+% Cặp có tập dòng hai bên giống hệt (cặp hợp lệ, elements.npz): tcas 3.788/4.082 (92,8%), tot_info 1.405/1.459 (96,3%); schedule, schedule2 ~70%.
+\subsection{Độ phủ, mutant và kill matrix}
 \label{sec:collection}
-\begin{tomtat}
-\textbf{Mục tiêu:} chi tiết Bước 3: cách đo độ phủ cho từng bên của cặp test.\\
-\textbf{Độ dài:} $\approx$ 0,15 trang, 1--2 đoạn.
-
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ1 -- Độ phủ:} build instrument (gcov hoặc LLVM \texttt{trace-pc}: ghi đúng công cụ đã dùng cho từng hệ thống); với mỗi cặp, chạy $t_a$ và $t_b$ riêng và lưu dòng, nhánh, hàm, hit count cho \emph{từng bên} (mảng $n_{\text{pairs}}\times 2\times n_{\text{elements}}$).
-  \item \textit{Đ2 -- Chi phí:} thời gian chạy và dung lượng dữ liệu độ phủ mỗi hệ thống (vd.\ kích thước gói: SQLite 412 MB, DuckDB 428 MB).
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{code/docs/DATASET\_SPEC.md} (định dạng), \texttt{code/docs/QUALITY\_GATE.md} (G5, G7, G8, G9, G10), cột "Killed"/"Reached" của bảng v1-preview trong \texttt{code/README.md}.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Đề cương ghi "lọc mutant tương đương bằng TCE" và "$>$99\% kill được xác minh lại": không thấy trong QUALITY\_GATE.md. Chỉ viết nếu tìm thấy script/log chứng minh.
-  \item DBMS: 25\% (SQLite) và 35\% (DuckDB) mutant bị kill phụ thuộc vào ô crash (cảnh báo G5) $\Rightarrow$ phải nói rõ dùng \texttt{kill\_matrix\_strict}.
-  \item Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant được cặp nào đó chạy tới (G9) $\Rightarrow$ dùng \texttt{MS\_mt\_rel}.
-\end{itemize}
-\textbf{Xong khi:} người đọc biết chính xác một ô của kill matrix nghĩa là gì và lấy từ lần chạy nào.
-\end{tomtat}
+{\color{blue}
+Hai bên $t_a$, $t_b$ của mỗi cặp được chạy riêng trên bản build có gcov, ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi của từng dòng.
+Vì độ phủ được lưu cho \emph{từng bên} của \emph{từng cặp}, mọi cách đo ở Mục~\ref{sec:bg-criteria} đều tính được mà không phải chạy lại chương trình.
+\textcolor{green!50!black}{Dữ liệu cũng cho thấy giới hạn của các cách đo vi sai: ở tcas và tot\_info, 93\% và 96\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng, nên MC theo dòng bằng 0 trên các cặp này dù độ phủ truyền thống vẫn tăng.}
+\par}

@@ -1,0 +1,52 @@
+% Nguồn TikZ của figures/fig1-overview.pdf (Nhóm 1).
+% Build: pdflatex fig1-overview-src.tex && mv fig1-overview-src.pdf fig1-overview.pdf  (chạy trong figures/)
+\documentclass[border=2pt]{standalone}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[vietnamese]{babel}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\begin{document}
+\footnotesize
+\begin{tikzpicture}[
+  node distance=4mm and 4mm,
+  bstep/.style={draw=blue!60!black, fill=blue!6, rounded corners=2pt, align=center,
+               minimum width=24mm, minimum height=10mm, inner sep=2pt},
+  eval/.style={draw=orange!70!black, fill=orange!8, rounded corners=2pt, align=center,
+               minimum width=24mm, minimum height=9mm, inner sep=2pt},
+  file/.style={font=\scriptsize\ttfamily, text=black!70},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70},
+  grp/.style={draw=black!50, dashed, rounded corners=3pt, inner sep=3mm},
+  lab/.style={font=\scriptsize\bfseries, text=black!70, fill=white, inner sep=1pt}
+]
+% Hàng 1: bước 1-3
+\node[bstep] (s1) {\textbf{1. Định nghĩa MR}\\{\scriptsize MR đã công bố}};
+\node[bstep, right=of s1] (s2) {\textbf{2. Sinh cặp test}\\{\scriptsize\ttfamily pairs, clean}};
+\node[bstep, right=of s2] (s3) {\textbf{3. Độ phủ từng bên}\\{\scriptsize\ttfamily elements.npz}};
+% Hàng 2: bước 4-6 (đi ngược lại)
+\node[bstep, below=5mm of s3] (s4) {\textbf{4. Sinh mutant}\\{\scriptsize Mull 0.34}};
+\node[bstep, left=of s4] (s5) {\textbf{5. Kill matrix}\\{\scriptsize\ttfamily mutants\_all}};
+\node[bstep, left=of s5] (s6) {\textbf{6. Audit, đóng gói}\\{\scriptsize\ttfamily MANIFEST.sha256}};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\draw[arr] (s5) -- (s6);
+\begin{scope}[on background layer]
+  \node[grp, fit=(s1)(s3)(s4)(s6)] (g1) {};
+\end{scope}
+\node[lab, anchor=west] at ([xshift=3mm]g1.north west) {Xây dựng mỗi gói dữ liệu (Mục III)};
+% Framework đánh giá
+\node[eval, below=11mm of s6] (e1) {\textbf{Bộ test}\\{\scriptsize cùng kích thước $k$}};
+\node[eval, right=of e1] (e2) {\textbf{7 cách đo}\\{\scriptsize + 3 baseline}};
+\node[eval, right=of e2] (e3) {\textbf{Meta-metric}\\{\scriptsize $\tau_b$ với mutation score}};
+\draw[arr] (e1) -- (e2);
+\draw[arr] (e2) -- (e3);
+\begin{scope}[on background layer]
+  \node[grp, fit=(e1)(e3)] (g2) {};
+\end{scope}
+\node[lab, anchor=east] at ([xshift=-3mm]g2.north east) {Framework đánh giá (Mục IV)};
+\draw[arr] (s6.south) -- node[right, font=\scriptsize, text=black!70] {12 gói, Zenodo} (e1.north);
+\end{tikzpicture}
+\end{document}
