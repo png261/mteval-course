@@ -1,9 +1,9 @@
 % 03-benchmark — đoạn mở đầu của mục
 % Người phụ trách: Nhóm 1
 % Số liệu: 12 gói trên Zenodo draft 24424157 (MD5 khớp, kiểm 06/12/2026; bản trên server quynd ~/chi/counts_0312/pkg,
-%   Z3: ~/chi/fullpop/pkg_0412): 55.092 cặp, 51.633 hợp lệ (clean.json status pass), 25.800 mutant (mutants_all.json; DuckDB toàn quần thể ~/chi/fullpop/pkg_0612).
+%   Z3: ~/chi/fullpop/pkg_0412): 55.092 cặp, 51.633 hợp lệ (clean.json status pass), 27.200 mutant (mutants_all.json; DuckDB toàn quần thể ~/chi/fullpop/pkg_0612, grep toàn quần thể ~/chi/grepfull_0612).
 {\color{blue}
-\mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 55.092 cặp test (51.633 cặp hợp lệ) và 25.800 mutant, đóng thành 12 gói dữ liệu (Bảng~\ref{tab:subjects}).
+\mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 55.092 cặp test (51.633 cặp hợp lệ) và 27.200 mutant, đóng thành 12 gói dữ liệu (Bảng~\ref{tab:subjects}).
 Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và chạy tất định.
 Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}); chỉ Bước~1--2 phụ thuộc vào miền, các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34) trong các ảnh Docker cố định phiên bản.
 \textcolor{green!50!black}{Mã băm của từng ảnh được ghi trong \texttt{subject\_meta.json}.}
