@@ -1,25 +1,16 @@
 % 03-benchmark / 6-quality-and-format — Bước 6
 % Người phụ trách: Nhóm 1
-\subsection{Kiểm định chất lượng dữ liệu và định dạng thống nhất}
+% Nguồn: kiểm tra 06/12/2026 trên đúng 12 tarball đã công bố (MD5 = Zenodo): mọi file khớp MANIFEST.sha256, không file ngoài
+%   MANIFEST, mọi ô kill nằm trong cặp hợp lệ, faults/orig.json không kill (8 gói SIR/grep). Script: scratchpad srv_check.py.
+%   tcas 91% cặp có độ phủ hai bên giống hệt: cột Audit của code/README.md (dữ liệu tcas không đổi).
+\subsection{Kiểm định, định dạng và giấy phép}
 \label{sec:quality}
-\begin{tomtat}
-\textbf{Mục tiêu:} cho thấy dữ liệu đã được kiểm tra và mô tả định dạng để người khác dùng lại.\\
-\textbf{Độ dài:} $\approx$ 0,2 trang, 2 đoạn.
-
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ1 -- Audit:} \texttt{mteval dataset audit} tách \emph{lỗi} (toàn vẹn manifest, cấu trúc, kill không thể có) và \emph{cảnh báo đo được} (kill do crash, mutant không được chạy tới, common-path blindness); kết quả: 0 lỗi trên cả 5 gói; nêu 2--3 cảnh báo quan trọng nhất (G5 ở DBMS, C5 ở tcas: 91\% cặp có độ phủ hai bên giống nhau).
-  \item \textit{Đ2 -- Định dạng:} các file chính (\texttt{pairs.json}, \texttt{elements.npz} tách bên A/B và hit count, \texttt{clean.json}, \texttt{mutants\_all.json}, \texttt{MANIFEST.sha256}); mảng NumPy memory-mapped để xử lý hàng nghìn cặp.
-  \item \textit{Câu chốt:} audit chỉ kiểm tra tính nhất quán, không chứng nhận nguồn gốc dữ liệu (nêu thẳng, như QUALITY\_GATE.md §"What the audit cannot do").
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{code/docs/QUALITY\_GATE.md}, \texttt{code/docs/DATASET\_SPEC.md}, cột "Audit" trong bảng v1-preview của \texttt{code/README.md}; chạy lại \texttt{mteval dataset audit} trên từng gói trước khi chốt số.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Đề cương nhắc "tương quan mutant vs.\ lỗi thật trên SQLite, grep": không có dữ liệu lỗi thật kèm độ phủ $\Rightarrow$ bỏ hoặc chuyển thành công việc tương lai.
-  \item DATASET\_SPEC liệt kê 16 file, nhưng audit chỉ bắt buộc 7: chỉ mô tả các file thật sự có trong gói.
-\end{itemize}
-\textbf{Xong khi:} mỗi cảnh báo nêu ra có số đo và ý nghĩa đối với kết quả.
-\end{tomtat}
+{\color{blue}
+Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.
+\textcolor{green!50!black}{Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
+Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói\textcolor{green!50!black}{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}.
+Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
+Thêm hệ thống là đóng gói theo định dạng này; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}\textcolor{green!50!black}{, kèm khai báo bài gốc và mức trung thành với bài gốc (bộ test của dự án từ chối cách đo không khai báo nguồn)}.
+Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng.
+\par}
