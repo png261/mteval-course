@@ -1,10 +1,11 @@
 % 03-benchmark — đoạn mở đầu của mục
 % Người phụ trách: Nhóm 1 (Trang)
-% Số liệu: tổng các cột của code/experiments/outputs/table_subjects.json (run_subject_table.py, 5 gói v1, Zenodo 24424157),
-%   tức tổng của Bảng tab:subjects: 20.559 cặp (20.528 hợp lệ), 4.606 mutant được chạy, 428 mutant bị kill (strict).
-% Quy trình viết theo sáu bước của Mục sec:construction và Hình fig:overview (dàn ý cũ ghi 4 bước).
-Bản \mteval{} hiện tại (v1-preview) gồm năm hệ thống thuộc bốn thể loại và hai mức quy mô, với 20.559 cặp test (20.528 cặp hợp lệ), 4.606 mutant được chạy và 428 mutant bị kill trong kill matrix strict (Bảng~\ref{tab:subjects}).
-Mỗi hệ thống được đóng gói theo cùng một quy trình sáu bước (Hình~\ref{fig:overview}): định nghĩa MR, sinh cặp test, thu độ phủ từng bên, sinh mutant, chạy kill matrix, rồi kiểm định và đóng gói.
-Mục~\ref{sec:subjects} trình bày cách phân loại hệ thống, Mục~\ref{sec:construction} tóm tắt quy trình, các Mục~\ref{sec:mrs} đến~\ref{sec:quality} đi vào từng bước, và Mục~\ref{sec:license} nói về khả năng mở rộng và giấy phép.
+% Khung: bản main.pdf (12 hệ thống). Tổng số cặp: 55.092 = tổng cột "pairs" của 11 gói trong
+%   runs/2026-12-03_robustness_mutant_bias/summary.json (52.092) + 3.000 cặp của CVC4 (theo main.pdf; chưa có script).
+%   51.633 cặp hợp lệ = tổng cột #Cặp của Bảng tab:subjects; 13.467 mutant = tổng cột #Mutant.
+\mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 55.092 cặp test (51.633 cặp hợp lệ) và 13.467 mutant, đóng thành 12 gói dữ liệu (Bảng~\ref{tab:subjects}).
+Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và chạy tất định.
+Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}): định nghĩa MR, sinh cặp test, thu độ phủ từng bên, sinh mutant, chạy kill matrix, rồi kiểm định và đóng gói.
+Chỉ Bước~1--2 phụ thuộc vào miền; các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang-15, Mull~0.34.2) trong các ảnh Docker cố định phiên bản, với mã băm của ảnh ghi trong \texttt{subject\_meta.json}.
 
 \input{figures/fig1-overview}

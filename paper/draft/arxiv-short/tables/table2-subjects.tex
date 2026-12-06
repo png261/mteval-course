@@ -1,9 +1,9 @@
-% Table — Hệ thống trong MTEval, theo thể loại và quy mô (Mục III-A). Gộp bảng phân loại + bảng thống kê để tiết kiệm chỗ.
+% Table — Hệ thống trong MTEval, theo quy mô và thể loại (Mục III-A).
 % Người phụ trách: Nhóm 1 (Trang)
-% Nguồn: code/experiments/run_subject_table.py -> code/experiments/outputs/table_subjects.tex (5 gói v1, Zenodo 24424157, tải 06/12/2026). Không nhập tay.
-% Dòng thực thi: số dòng thực thi được theo gcov trên đúng phiên bản dùng (elements_meta.json, n_line);
-%   SQLite = sqlite3.c + shell.c, DuckDB = src/. LOC đo bằng cloc chưa có (xem TODO trong 1-subjects.tex).
-% #Kill: số mutant bị kill trong kill matrix strict (bỏ ô có crash), xem Mục III-E.
+% Nguồn: bản main.pdf (06/12), đối chiếu với runs/2026-12-03_robustness_mutant_bias/summary.json
+%   (11 gói Zenodo tải 06/12: #Cặp = valid_pairs, #Mutant = mutants_run, #Bị kill khớp ở mọi gói SIR và grep)
+%   và code/experiments/outputs/mutant_kill_stats.md (SQLite 88, DuckDB 81 trong kill_matrix_strict; main.pdf ghi 82).
+% Chưa có script nguồn: cột LOC (12 gói), toàn bộ dòng CVC4; Z3 125 là số raw (5 mutant vừa kill vừa crash).
 \begin{table}[t]
   \centering
   \caption{Hệ thống trong \mteval{} theo quy mô và thể loại.}
@@ -12,16 +12,27 @@
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{lllrrrrr}
     \toprule
-    Quy mô & Hệ thống & Thể loại & Dòng thực thi & \#MR & \#Cặp & \#Mutant & \#Kill \\
+    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
     \midrule
-    Lớn & SQLite & DBMS (C) & 76.248 & 6 & 6.000 & 2.000 & 88 \\
-     & DuckDB & DBMS (C++) & 88.626 & 6 & 5.990 & 1.995 & 81 \\
+    Lớn & SQLite & DBMS & 152.866 & 6 & 6.000 & 2.000 & 88 \\
+     & DuckDB & DBMS & 152.908 & 6 & 5.990 & 1.995 & 81 \\
+     & Z3 & SMT solver & 507.768 & 3 & 2.138 & 6.628 & 125 \\
+     & CVC4 & SMT solver & 251.911 & 3 & 2.029 & 125 & 0 \\
     \midrule
-    Nhỏ & replace & Xử lý chuỗi (C) & 255 & 3 & 2.997 & 303 & 121 \\
-     & tot\_info & Số/thống kê (C) & 125 & 3 & 1.459 & 221 & 89 \\
-     & tcas & Logic điều khiển (C) & 65 & 3 & 4.082 & 87 & 49 \\
+    Trung bình & grep & Xử lý văn bản & 10.072 & 6 & 3.000 & 1.586 & 368 \\
+    \midrule
+    Nhỏ & replace & Xử lý văn bản & 512 & 3 & 2.997 & 303 & 121 \\
+     & print\_tokens & Xử lý văn bản & 475 & 3 & 6.384 & 158 & 72 \\
+     & print\_tokens2 & Xử lý văn bản & 401 & 3 & 6.067 & 157 & 64 \\
+     & schedule & Lập lịch & 292 & 3 & 5.551 & 83 & 49 \\
+     & schedule2 & Lập lịch & 297 & 3 & 5.936 & 124 & 42 \\
+     & tot\_info & Tính toán số & 346 & 3 & 1.459 & 221 & 89 \\
+     & tcas & Logic điều khiển & 135 & 3 & 4.082 & 87 & 49 \\
+    \midrule
+    \multicolumn{5}{l}{Tổng (12 hệ thống)} & 51.633 & 13.467 & 1.148 \\
     \bottomrule
-    \multicolumn{8}{l}{\footnotesize \#Cặp: cặp test hợp lệ. \#Kill: mutant bị kill trong kill matrix strict (Mục~\ref{sec:kills}).}\\
-    \multicolumn{8}{l}{\footnotesize Dự kiến mở rộng: grep (xử lý chuỗi), Z3/CVC4 (SMT solver), TVM (trình biên dịch DL).}
+    \multicolumn{8}{l}{\footnotesize LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ.}\\
+    \multicolumn{8}{l}{\footnotesize \#Bị kill: mutant bị ít nhất một cặp kill trong kill matrix strict (Mục~\ref{sec:kills}).}
   \end{tabular}}
 \end{table}
+\TODO{Bảng~\ref{tab:subjects}: cột LOC và dòng CVC4 chưa có script nguồn trong \texttt{code/experiments/}; Z3 cần số strict (hiện 125 là raw, 5 mutant vừa kill vừa crash).}

@@ -1,25 +1,13 @@
 % 03-benchmark / 1-subjects — phân loại hệ thống theo thể loại × quy mô
 % Người phụ trách: Nhóm 1 (Trang)
-% Số liệu: code/experiments/run_subject_table.py -> code/experiments/outputs/table_subjects.md (5 gói v1, Zenodo 24424157).
-% Phiên bản: subject_meta.json (system.version) của từng gói.
+% Khung: bản main.pdf. Phiên bản: BaoCao_PhienBan_va_Mutant.txt (Nhóm 1, 06/12) và subject_meta.json của từng gói.
 \subsection{Phân loại hệ thống: thể loại và quy mô}
 \label{sec:subjects}
 
-Hiệu quả của một tiêu chí độ đủ có thể phụ thuộc vào loại chương trình chứ không chỉ vào kích thước: chương trình có trạng thái hay không, input là truy vấn có cấu trúc hay chỉ là số và chuỗi, đường thực thi dài hay ngắn.
-Nếu chỉ chia hệ thống theo quy mô thì không tách được hai yếu tố này, nên \mteval{} phân loại mỗi hệ thống theo hai trục, thể loại và quy mô (Bảng~\ref{tab:subjects}).
-
-\textit{Thể loại.}
-Bản hiện tại có bốn thể loại.
-(1)~\emph{DBMS}: hệ thống có trạng thái, input là truy vấn SQL; gồm SQLite (commit \texttt{0450236c}, bản 3.40.2) và DuckDB~0.5.1, đúng các phiên bản Ba và cộng sự dùng~\cite{ba2026mc}.
-(2)~\emph{Xử lý chuỗi}: input là mẫu và văn bản (replace).
-(3)~\emph{Số/thống kê}: tính toán trên bảng số (tot\_info).
-(4)~\emph{Logic điều khiển}: input là vector số đi qua nhiều nhánh điều kiện (tcas).
-Ba chương trình nhỏ lấy từ bộ Siemens của SIR (replace bản 2.1, tot\_info và tcas bản 2.0).
-\TODO{Nhóm thống nhất tên bốn thể loại; việc chia ba chương trình SIR thành ba thể loại là đề xuất của Nhóm 1.}
-
-\textit{Quy mô.}
-Quy mô được đo bằng số dòng thực thi được theo gcov trên đúng phiên bản dùng: \emph{Nhỏ} dưới 1.000 dòng (ba chương trình SIR, 65--255 dòng) và \emph{Lớn} trên 50.000 dòng (hai DBMS, 76.248 và 88.626 dòng).
-Tầng \emph{Trung bình} hiện chưa có hệ thống nào; cùng với các thể loại chưa có dữ liệu (SMT solver, trình biên dịch học sâu, công cụ dòng lệnh như grep), đây là hạn chế của bản hiện tại (Mục~\ref{sec:discussion}).
-\TODO{Chốt cách đo quy mô: dòng thực thi theo gcov (đang dùng, lấy từ gói) hay LOC đo bằng cloc; nếu dùng cloc, đổi ngưỡng và cột của Bảng~\ref{tab:subjects}.}
+Hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương trình chứ không chỉ vào số dòng mã, nên hệ thống được xếp theo hai trục.
+Trục \emph{thể loại} gồm DBMS và SMT solver (input có cấu trúc: câu lệnh SQL, công thức logic), xử lý văn bản (mẫu tìm kiếm và văn bản), lập lịch (chuỗi lệnh trên hàng đợi tiến trình), tính toán số (bảng số) và logic điều khiển (vector số đi qua nhiều điều kiện lồng nhau).
+Trục \emph{quy mô} gồm Nhỏ (<1k LOC, bảy chương trình Siemens của SIR~\cite{do2005sir}), Trung bình (1k--100k, grep) và Lớn (>100k).
+Bốn hệ thống lớn dùng đúng các phiên bản của Ba và cộng sự~\cite{ba2026mc}: SQLite~3.40.2, DuckDB~0.5.1, Z3~4.13.0 và CVC4 (commit \texttt{40eac7f}); các chương trình SIR dùng bản~2.0 (replace bản~2.1) và grep bản~2.4.2.
+Không tập hệ thống nào đại diện được cho mọi phần mềm, nhưng 12 hệ thống ở đây trải từ 135 đến khoảng 508 nghìn dòng mã và gồm cả chương trình nhỏ quen dùng trong nghiên cứu kiểm thử lẫn phần mềm đang được dùng thực tế.
 
 \input{tables/table2-subjects}

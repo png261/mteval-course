@@ -1,26 +1,14 @@
 % 03-benchmark / 3-mrs-and-pairs — Bước 1–2
 % Người phụ trách: Nhóm 1 (Trang)
-% Số liệu: code/experiments/run_pair_stats.py -> code/experiments/outputs/pair_stats.md (5 gói v1, Zenodo 24424157).
-% MR, nguồn MR, pool và cách chia bộ test: mr_spec.json, README.md và subject_meta.json (mrs_text, runtime.pool, runtime.suite_split) của từng gói.
+% Khung: bản main.pdf. Bổ sung từ PR #15: pool không có seed và thư mục sql/, cách chia bộ test (pair_stats.md, 5 gói v1).
+% 3.459 = 55.092 − 51.633; Z3 3.000 − 2.138 = 862 và CVC4 3.000 − 2.029 = 971 cặp không hợp lệ.
 \subsection{Quan hệ biến hình và sinh cặp test}
 \label{sec:mrs}
 
-\textit{DBMS.}
-SQLite và DuckDB dùng sáu MR của SQLancer, giống artifact của Ba và cộng sự~\cite{ba2026mc}.
-Năm MR thuộc TLP~\cite{rigger2020tlp}: một truy vấn $Q$ được tách theo vị từ $p$ thành ba phần $p$, \texttt{NOT}~$p$ và $p$~\texttt{IS NULL}, và kết quả gộp của ba phần phải bằng kết quả của $Q$.
-Năm biến thể khác nhau ở chỗ tách: mệnh đề \texttt{WHERE}, \texttt{GROUP BY}, \texttt{HAVING}, \texttt{DISTINCT} (so sánh như tập hợp) và hàm gộp (ghép các giá trị gộp từng phần).
-MR thứ sáu là NoREC~\cite{rigger2020norec}: số dòng của \texttt{SELECT COUNT(*) \ldots WHERE}~$p$, chạy có tối ưu, phải bằng \texttt{SUM((}$p$\texttt{) IS TRUE)} trên truy vấn tương đương không được tối ưu.
-Cặp test được lấy từ một pool do SQLancer (commit \texttt{e3fbde0d}) sinh trên một cơ sở dữ liệu ngẫu nhiên với 100.000 truy vấn, rồi chia thành 10 bộ test, mỗi bộ 100 cặp cho mỗi MR, bằng script lấy mẫu của artifact; mỗi hệ thống có 6.000 cặp.
-Pool không có seed cố định, giống artifact, nên không sinh lại được đúng từng truy vấn; vì vậy gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).
-
-\textit{Chương trình SIR.}
-Mỗi chương trình có ba MR, lấy từ Xie và cộng sự~\cite{xie2013slice} (Mục~4.1.3); mọi MR yêu cầu đầu ra giống nhau, trừ tot\_info.
-Với tcas, ba MR đổi các độ cao (\texttt{Own\_Tracked\_Alt} và \texttt{Other\_Tracked\_Alt}), các khoảng cách tách (\texttt{Up\_Separation} và \texttt{Down\_Separation}) hoặc \texttt{Alt\_Layer\_Value} mà vẫn giữ các điều kiện quyết định lời khuyên tránh va chạm.
-Với replace, ba MR viết lại mẫu theo cách cùng nghĩa: mở rộng hoặc hoán vị một biểu thức trong ngoặc vuông, đưa ký tự đơn vào ngoặc vuông, và thay ký tự thoát bằng dạng ngoặc vuông.
-Với tot\_info, ba MR nhân đôi toàn bộ file input, nhân đôi một bảng, hoặc nhân mọi giá trị của một bảng với $k$; đầu ra follow-up phải thay đổi theo đúng quan hệ tương ứng.
-Input nguồn là các test sẵn có của SIR; mỗi test cho tối đa một cặp với mỗi MR, nên số cặp khác nhau giữa các MR (ví dụ replace có 1.308, 1.149 và 550 cặp).
-Các cặp của mỗi MR được xáo trộn có seed rồi chia thành 10 bộ test, mỗi bộ 100 cặp, hoặc một phần mười số cặp khi MR có ít hơn 1.000 cặp (43--54 cặp ở tot\_info và ở MR thứ ba của replace).
-
-\textit{Cặp hợp lệ.}
-Mỗi cặp được chạy trên chương trình gốc; cặp vi phạm MR hoặc chạy lỗi ngay trên bản gốc bị đánh dấu không hợp lệ và loại khỏi kill matrix.
-Số cặp không hợp lệ nhỏ: 0 ở SQLite, 10 ở DuckDB (đều thuộc MR hàm gộp), 10 ở replace, 4 ở tot\_info và 7 ở tcas; không có cặp nào có hai input giống hệt nhau.
+Bốn hệ thống lớn dùng cặp test và harness từ artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
+SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR: NoREC~\cite{rigger2020norec} so một truy vấn với dạng tương đương mà DBMS không tối ưu được, và năm biến thể TLP~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$, $p$~\texttt{IS NULL} rồi so hợp các kết quả với kết quả gốc.
+Pool truy vấn của SQLancer không có seed cố định (giống artifact), nên gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).
+Z3 và CVC4 có 3 MR: hai MR \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang} ghép hai công thức cùng thỏa được (hoặc cùng không thỏa được) thành một công thức có cùng kết quả, và SAE thêm ngẫu nhiên giả thiết vào lệnh kiểm tra.
+Bảy chương trình SIR có 3 MR mỗi chương trình~\cite{xie2013slice} và grep có 6 MR~\cite{xie2013slice,cao2013correlation}, sinh từ các test có sẵn của SIR bằng cách viết lại input thành dạng tương đương (vd. mẫu \texttt{[0-9]} thành \texttt{[0123456789]}) hoặc biến đổi input để đầu ra đổi theo cách biết trước.
+Cặp của mỗi MR được xáo trộn có seed rồi chia thành 10 bộ test.
+3.459 cặp vi phạm MR ngay trên chương trình gốc, không tất định hoặc thiếu độ phủ bị loại, phần lớn là cặp SAE (1.833 cặp ở Z3 và CVC4).

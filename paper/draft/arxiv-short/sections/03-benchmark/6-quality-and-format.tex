@@ -1,28 +1,18 @@
-% 03-benchmark / 6-quality-and-format — Bước 6
+% 03-benchmark / 6-quality-and-format — Bước 6 (Mục III-D của main.pdf: kiểm định, định dạng và giấy phép)
 % Người phụ trách: Nhóm 1 (Trang)
-% Số liệu: code/experiments/run_audit_summary.py -> code/experiments/outputs/audit_summary.md
-%   (audit đầy đủ, có kiểm mã băm và bộ test mẫu, chạy lại ngày 06/12/2026 trên 5 gói v1, Zenodo 24424157).
-% Định nghĩa lỗi/cảnh báo: code/docs/QUALITY_GATE.md; danh sách file: bảng "Files" trong README của từng gói.
-% G5 tính timeout như crash (giống kill_matrix_strict của loader), nên DuckDB là 44/125.
-% Bỏ ý "tương quan mutant với lỗi thật" của đề cương: gói v1 không có lỗi thật kèm độ phủ.
-\subsection{Kiểm định chất lượng dữ liệu và định dạng thống nhất}
+% Khung: bản main.pdf. Bổ sung từ PR #15: lỗi/cảnh báo của audit và kết quả audit chạy lại
+%   (code/experiments/outputs/audit_summary.md, 5 gói v1, 06/12), giấy phép SIR, phiên bản gói.
+\subsection{Kiểm định, định dạng và giấy phép}
 \label{sec:quality}
+\label{sec:license}
 
-\textit{Kiểm định.}
-Mỗi gói được kiểm bằng \texttt{mteval dataset audit}, công cụ tách kết quả thành hai loại.
-\emph{Lỗi} là điều kiện khiến gói không dùng được: thiếu file hoặc file sai mã SHA-256 so với \texttt{MANIFEST.sha256}, chỉ số cặp hoặc phần tử vượt phạm vi, số đếm không khớp \texttt{subject\_meta.json}, kill trên mutant không được chạy tới hoặc trên cặp không hợp lệ, và cách đo trả về NaN trên một bộ test mẫu.
-\emph{Cảnh báo} là đặc điểm đo được của dữ liệu: chúng không làm gói bị loại, nhưng làm lệch kết quả nếu bị bỏ qua.
-Chạy lại audit đầy đủ, kể cả kiểm mã băm của 140 đến 14.021 file mỗi gói, cho 0 lỗi trên cả năm gói.
-Ba nhóm cảnh báo ảnh hưởng tới cách dùng dữ liệu.
-Ở DBMS, 30/118 (SQLite) và 44/125 (DuckDB) mutant bị kill chỉ qua các ô đồng thời crash hoặc timeout, nên kill matrix gốc chỉ là cận trên và Mục~\ref{sec:framework} dùng \texttt{kill\_matrix\_strict}; cũng ở DBMS, chỉ 34\% và 29\% mutant được chạy tới (Mục~\ref{sec:kills}).
-Ở tcas, tập phần tử chỉ có 65 dòng, và 91\% số cặp trong mẫu của audit có hai bên chạy qua đúng cùng các dòng với cùng số lần thực thi, nên các cách đo dựa trên khác biệt giữa hai bên có rất ít thông tin.
-Ngoài ra, mọi gói trừ replace có từ 1 (tcas) đến 106 (SQLite) mutant crash trên ít nhất 90\% số cặp; bất kỳ bộ test nào cũng phát hiện các mutant này.
+Mỗi gói đã công bố được kiểm tra tự động bằng \texttt{mteval dataset audit}: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ và mutant được chạy tới, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.
+\TODO{Nhóm 1 mới chạy lại audit đầy đủ trên 5 gói v1-preview (0 lỗi); cần chạy lại trên 7 gói còn lại trước khi giữ câu ``cả 12 gói đều đạt''.}
+Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
+Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
 
-\textit{Định dạng.}
-Năm gói có cùng định dạng, nên một bộ nạp duy nhất đọc được mọi gói.
-Mỗi gói gồm \texttt{pairs.json} (MR, bộ test và input hai bên của từng cặp), \texttt{clean.json} (trạng thái của cặp trên chương trình gốc), \texttt{elements.npz} (dòng, nhánh, hàm và số lần thực thi, tách theo bên), \texttt{elements\_meta.json} (tập phần tử và vị trí \texttt{file:dòng}), \texttt{mutants\_all.json} (kill, crash, timeout và trạng thái được chạy tới của từng mutant), \texttt{population.json}, \texttt{mr\_spec.json}, \texttt{expected\_metrics.json}, \texttt{subject\_meta.json} (nguồn gốc, toolchain, tham số chạy và các điểm khác với artifact gốc) và \texttt{MANIFEST.sha256}.
-Với SIR, mã và file input gốc không nằm trong gói mà được tải về bằng \texttt{fetch\_inputs.sh} (Mục~\ref{sec:license}).
-Mảng độ phủ của từng cặp chỉ được giải nén khi truy cập, nên không phải nạp toàn bộ \texttt{elements.npz} của DBMS vào bộ nhớ.
-
-Audit chỉ kiểm tính nhất quán bên trong gói và các đặc điểm đo được; dữ liệu bịa nhưng tự nhất quán vẫn qua được các kiểm tra cấu trúc, nên audit không chứng nhận nguồn gốc dữ liệu.
-Vì vậy, nguồn gốc được ghi lại trong \texttt{subject\_meta.json} để người đọc tự xem xét, và \texttt{expected\_metrics.json} cho phép tính lại các giá trị tham chiếu từ dữ liệu.
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep không được phân phối lại mà được tải về bằng script kèm gói và kiểm tra SHA-256.
+Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
+Thêm hệ thống là đóng gói theo định dạng này và qua audit; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}, kèm khai báo bài gốc và mức trung thành với bài gốc.
+Mã nguồn theo giấy phép Apache-2.0; mỗi gói có số phiên bản riêng và mỗi phiên bản dữ liệu có DOI Zenodo riêng.
+\TODO{Chốt giấy phép dữ liệu (\texttt{subject\_meta.json} ghi ``proposed CC-BY-4.0''); bản lưu Zenodo 24424157 còn là bản nháp, DOI chưa truy cập công khai được.}
