@@ -3,7 +3,8 @@
 % Nguồn: 12 gói trên Zenodo draft 24424157 (MD5 khớp, kiểm 06/12/2026; bản trên server quynd ~/chi/counts_0312/pkg,
 %   Z3: ~/chi/fullpop/pkg_0412). #MR: mr_spec.json; #Cặp: số cặp có status "pass" trong clean.json; #Mutant: số bản ghi
 %   trong mutants_all.json; #Bị kill: số mutant có ít nhất một cặp trong kills mà không nằm trong crashes.
-%   Tổng: 45 MR (theo hệ thống), 51.633 cặp hợp lệ (55.092 cặp sinh ra), 13.467 mutant, 1.120 bị kill.
+%   Tổng: 45 MR (theo hệ thống), 51.633 cặp hợp lệ (55.092 cặp sinh ra), 25.800 mutant, 1.653 bị kill.
+%   DuckDB (06/12 tối): gói toàn quần thể ~/chi/fullpop/pkg_0612 (MD5 c21a34e1, thay 7128fbb0 trên Zenodo): 14.328 mutant, 615 bị kill.
 %   Z3: 125 mutant bị kill nếu tính cả cặp SAE; 29 trong số đó chỉ bị kill trên cặp SAE (báo động giả theo thiết kế, Ba et al. ghi MS N/A).
 % LOC: đếm 06/12/2026 bằng cùng một script kiểu cloc (bỏ dòng trống, dòng chỉ có chú thích; file .c/.h/.cc/.cpp/.hpp):
 %   SQLite sqlite3.c trong gói (commit 0450236c); DuckDB v0.5.1 src/ (tarball GitHub); Z3 /app/z3/src trong ảnh dc_z3;
@@ -21,7 +22,7 @@
     Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
     \midrule
     Lớn        & SQLite         & DBMS             & 152.866 & 6 & 6.000 & 2.000 & 88 \\
-               & DuckDB         & DBMS             & 152.908 & 6 & 5.990 & 1.995 & 82 \\
+               & DuckDB         & DBMS             & 152.908 & 6 & 5.990 & 14.328 & 615 \\
                & Z3             & SMT solver       & 507.768 & 3 & 2.138 & 6.628 & 96 \\
                & CVC4           & SMT solver       & 251.911 & 3 & 2.029 & 125   & 0 \\
     \midrule
@@ -35,7 +36,7 @@
                & tot\_info      & Tính toán số     & 346     & 3 & 1.459 & 221   & 89 \\
                & tcas           & Logic điều khiển & 135     & 3 & 4.082 & 87    & 49 \\
     \midrule
-    \multicolumn{5}{l}{Tổng (12 hệ thống)} & 51.633 & 13.467 & 1.120 \\
+    \multicolumn{5}{l}{Tổng (12 hệ thống)} & 51.633 & 25.800 & 1.653 \\
     \bottomrule
   \end{tabular}}
   \par\smallskip\raggedright\footnotesize
