@@ -6,11 +6,11 @@
 \label{sec:construction}
 
 \textit{Tiêu chí chọn hệ thống.}
-(a)~Hệ thống đã có MR được công bố và dùng trong thực tế: SQLancer cho DBMS~\cite{rigger2020tlp,rigger2020norec} và MR của các nghiên cứu MT trước cho chương trình SIR.
+(a)~Hệ thống đã có MR được công bố và dùng trong thực tế: SQLancer cho DBMS~\cite{rigger2020tlp,rigger2020norec} và MR của các nghiên cứu MT trước~\cite{xie2013slice} cho chương trình SIR~\cite{do2005sir}.
 (b)~Build được bằng toolchain C/C++ có đo độ phủ (gcc và gcovr) và chạy được Mull~\cite{denisov2018mull}.
 (c)~Cùng nhau phủ nhiều thể loại và quy mô (Bảng~\ref{tab:subjects}).
 (d)~Kết quả chạy lặp lại được, và độ lặp lại này được đo chứ không chỉ giả định (Bước~5).
-\TODO{Thêm trích dẫn cho MR của SIR (Xie và cộng sự, IST 2013) và cho SIR; hai bài chưa có trong references/ và references.bib.}
+% TODO: xie2013slice và do2005sir đã có trong references.bib nhưng chưa có PDF trong references/; thêm PDF và đối chiếu.
 
 \textit{Quy trình.}
 Mỗi gói được tạo qua sáu bước (Hình~\ref{fig:overview}); toàn bộ chạy trong ảnh Docker cố định, và mã băm của ảnh được ghi trong \texttt{subject\_meta.json}.

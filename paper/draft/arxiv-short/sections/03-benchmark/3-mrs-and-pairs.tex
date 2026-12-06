@@ -14,7 +14,7 @@ Cặp test được lấy từ một pool do SQLancer (commit \texttt{e3fbde0d})
 Pool không có seed cố định, giống artifact, nên không sinh lại được đúng từng truy vấn; vì vậy gói lưu nguyên văn truy vấn của mọi cặp (thư mục \texttt{sql/}).
 
 \textit{Chương trình SIR.}
-Mỗi chương trình có ba MR, lấy từ Xie và cộng sự \TODO{trích dẫn Xie, Wong, Chen, Xu, IST 55(5) 2013, Mục 4.1.3}; mọi MR yêu cầu đầu ra giống nhau, trừ tot\_info.
+Mỗi chương trình có ba MR, lấy từ Xie và cộng sự~\cite{xie2013slice} (Mục~4.1.3); mọi MR yêu cầu đầu ra giống nhau, trừ tot\_info.
 Với tcas, ba MR đổi các độ cao (\texttt{Own\_Tracked\_Alt} và \texttt{Other\_Tracked\_Alt}), các khoảng cách tách (\texttt{Up\_Separation} và \texttt{Down\_Separation}) hoặc \texttt{Alt\_Layer\_Value} mà vẫn giữ các điều kiện quyết định lời khuyên tránh va chạm.
 Với replace, ba MR viết lại mẫu theo cách cùng nghĩa: mở rộng hoặc hoán vị một biểu thức trong ngoặc vuông, đưa ký tự đơn vào ngoặc vuông, và thay ký tự thoát bằng dạng ngoặc vuông.
 Với tot\_info, ba MR nhân đôi toàn bộ file input, nhân đôi một bảng, hoặc nhân mọi giá trị của một bảng với $k$; đầu ra follow-up phải thay đổi theo đúng quan hệ tương ứng.
