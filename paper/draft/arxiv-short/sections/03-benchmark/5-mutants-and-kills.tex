@@ -1,25 +1,31 @@
 % 03-benchmark / 5-mutants-and-kills — Bước 4–5: mutant và kill matrix
-% Người phụ trách: Nhóm 1
+% Người phụ trách: Nhóm 1 (Trang)
+% Số liệu: code/experiments/run_mutant_kill_stats.py -> code/experiments/outputs/mutant_kill_stats.md
+%   (5 gói v1 trên Zenodo 24424157, tải ngày 06/12/2026, md5 khớp); độ ổn định kill: kill_stability trong subject_meta.json.
+% Ảnh hưởng của mutant dư thừa: runs/2026-12-03_robustness_mutant_bias/README.md (nhánh Trang.VTH262095M-sir-printtokens-results).
 \subsection{Sinh mutant và kill matrix}
 \label{sec:kills}
-\begin{tomtat}
-\textbf{Mục tiêu:} chi tiết Bước 4--5: tạo đáp án (ground truth) cho mỗi cặp test.\\
-\textbf{Độ dài:} $\approx$ 0,2 trang, 2--3 đoạn.
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ2 -- Mutant:} sinh mutant bằng Mull \cite{denisov2018mull}; cách lấy mẫu (DBMS: mẫu $\approx$2.000; SIR: \TODO{toàn bộ?}); với mỗi (mutant, cặp) ghi: vi phạm MR (kill), crash, timeout.
-  \item \textit{Đ3 -- Làm sạch đáp án:} loại cặp lỗi trên bản gốc; tách kill do crash ($\Rightarrow$ \texttt{kill\_matrix\_strict}); đánh dấu mutant không được cặp nào chạy tới (\texttt{reached}); minimal mutant (\texttt{mutant\_subsumption.json}).
-  \item \textit{Đ4 -- Thống kê:} số mutant, số mutant bị kill (strict), tỉ lệ mutant được chạy tới, theo từng gói (đưa vào Bảng~\ref{tab:subjects}).
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{code/docs/QUALITY\_GATE.md} (G5, G7, G8, G9, G10); cột Killed/Reached trong bảng v1-preview của \texttt{code/README.md}.
-\end{itemize}
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item DBMS: 25\% (SQLite) và 35\% (DuckDB) mutant bị kill phụ thuộc ô crash (G5) $\Rightarrow$ dùng \texttt{kill\_matrix\_strict}.
-  \item Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant được chạy tới (G9) $\Rightarrow$ dùng \texttt{MS\_mt\_rel}.
-\end{itemize}
-\textbf{Xong khi:} người đọc biết chính xác một ô của kill matrix nghĩa là gì và lấy từ lần chạy nào.
-\end{tomtat}
+\textit{Sinh mutant.}
+Mutant được sinh bằng Mull~0.34.2 trên clang-15~\cite{denisov2018mull}; mỗi mutant thay đúng một vị trí trong mã theo một toán tử của Mull (ví dụ \texttt{>=} thành \texttt{<}), và mỗi lần chạy chỉ bật một mutant.
+Với hai DBMS, chúng tôi dùng tập toán tử mặc định của Mull (\texttt{cxx\_default}) như Ba và cộng sự~\cite{ba2026mc} và lấy mẫu ngẫu nhiên đều 2.000 mutant (seed 2026) từ quần thể 19.361 mutant của SQLite và 14.363 mutant của DuckDB; 5 mutant của DuckDB làm treo chương trình nên bị loại, còn 1.995.
+Với các chương trình SIR, chúng tôi dùng tập toán tử đầy đủ (\texttt{cxx\_all}) và chạy toàn bộ quần thể (303, 221 và 87 mutant cho replace, tot\_info và tcas).
+\TODO{Ghi lý do dùng \texttt{cxx\_all} cho SIR; chưa có tài liệu. Giả thuyết: \texttt{cxx\_default} cho quá ít mutant bị kill (tcas 17).}
+Hai tầng quy mô vì vậy dùng hai tập toán tử khác nhau; khi so sánh giữa các tầng, người dùng cần lưu ý điểm này.
+
+\textit{Kill matrix.}
+Mỗi mutant được chạy với mọi cặp test hợp lệ, tức các cặp thoả MR trên chương trình gốc; cả hai bên $t_a$ và $t_b$ đều chạy trên mutant.
+Ô (mutant, cặp) là \emph{kill} khi đầu ra của hai bên vi phạm MR; crash và timeout của từng bên được ghi riêng (\texttt{crashes}, \texttt{timedout} trong \texttt{mutants\_all.json}).
+Trên DBMS, một ô có thể vừa là kill vừa là crash hoặc timeout: 25\% mutant bị kill của SQLite và 35\% của DuckDB chỉ bị kill qua các ô như vậy.
+Vì crash ở một bên cũng làm đầu ra khác đi, chúng tôi công bố thêm \texttt{kill\_matrix\_strict}, trong đó các ô có crash hoặc timeout bị loại; theo đó số mutant bị kill giảm từ 118 xuống 88 (SQLite) và từ 125 xuống 81 (DuckDB), còn ba chương trình SIR không đổi (121, 89, 49).
+Để kill matrix lặp lại được, mọi ô kill của SQLite được chạy lại bằng Mull không dùng fork-server, và 2.869/43.739 ô không tái hiện được bị loại.
+\TODO{DuckDB: \texttt{subject\_meta.json} ghi 2.015 ô kill bị loại (291 còn 125 mutant bị kill), cần hỏi lý do trước khi viết.}
+Khi chạy lại một mẫu 200 ô (seed 2026, nửa kill, nửa sống) của mỗi gói, 195--200 ô cho cùng kết quả.
+
+\textit{Mutant được chạy tới và mutant dư thừa.}
+Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant nằm trên dòng mã mà ít nhất một cặp chạy qua, so với 92--96\% ở SIR; vì vậy với DBMS chúng tôi tính mutation score trên các mutant được chạy tới (\texttt{MS\_mt\_rel}).
+Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
+Chỉ 17--73\% mutant bị kill (strict) là mutant tối thiểu~\cite{papadakis2016threats}: 39/88 (SQLite), 30/81 (DuckDB), 58/121 (replace), 15/89 (tot\_info) và 36/49 (tcas).
+Mutant dư thừa làm một lỗi được đếm nhiều lần và có thể đổi thứ hạng các tiêu chí, nên chúng tôi đề xuất báo cáo kết quả trên cả tập mutant đầy đủ và tập mutant tối thiểu (Mục~\ref{sec:discussion}).
+\TODO{Nhóm 2 xác nhận Mục V có báo cáo song song hai tập mutant không; nếu không, đổi câu này thành hạn chế ở Mục VI.}
+\TODO{Chưa lọc mutant tương đương (trường \texttt{equivalent} đang là null). Nhóm cần chốt: tính sẵn cờ mutant tối thiểu trong gói, hay để script tính.}
