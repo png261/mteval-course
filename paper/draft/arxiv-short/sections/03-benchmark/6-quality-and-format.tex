@@ -8,7 +8,7 @@
 \trangadd{\TODO{Nhóm 1 mới chạy lại audit đầy đủ (\texttt{mteval dataset audit}) trên 5 gói (0 lỗi); cần chạy lại trên 7 gói còn lại.}
 Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
 \chiblue{Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
-Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói}\trangadd{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}\chiblue{.
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói} \trangadd{và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}\chiblue{.
 Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
 Thêm hệ thống là đóng gói theo định dạng này; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}}\trangadd{, kèm khai báo bài gốc và mức trung thành với bài gốc (bộ test của dự án từ chối cách đo không khai báo nguồn)}\chiblue{.
 Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng.}
