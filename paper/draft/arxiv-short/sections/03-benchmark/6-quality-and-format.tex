@@ -3,14 +3,16 @@
 % Nguồn: kiểm tra 06/12/2026 trên đúng 12 tarball đã công bố (MD5 = Zenodo): mọi file khớp MANIFEST.sha256, không file ngoài
 %   MANIFEST, mọi ô kill nằm trong cặp hợp lệ, faults/orig.json không kill (8 gói SIR/grep). Script: scratchpad srv_check.py.
 %   tcas 91% cặp có độ phủ hai bên giống hệt: cột Audit của code/README.md (dữ liệu tcas không đổi).
-\subsection{Kiểm định, định dạng và giấy phép}
+% 08/12: chuyển từ 5-mutants-and-kills sang: chạy lại ô kill fork-server (subject_meta kill_verification) và 2.185/2.200 (kill_stability).
+%   Bỏ nửa câu "thêm cách đo là viết lớp Python có @register_metric, kèm khai báo bài gốc..." (thuộc framework, Mục IV).
+\subsection{Kiểm tra và đóng gói (Bước 6)}
 \label{sec:quality}
-{\color{blue}
-Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
-\textcolor{green!50!black}{Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
+Mỗi gói được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
+Bước kiểm tra cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
 Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
-Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói\textcolor{green!50!black}{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}.
+Kill của SQLite được chạy bằng fork-server (phần đầu chung của hai bên chạy một lần, rồi tách tiến trình cho từng bên), nên mọi ô kill được chạy lại bằng Mull thường, và 18.180 trong 387.407 ô không tái hiện được bị loại.
+Chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô.
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc.
 Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
-Thêm hệ thống là đóng gói theo định dạng này; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}\textcolor{green!50!black}{, kèm khai báo bài gốc và mức trung thành với bài gốc (bộ test của dự án từ chối cách đo không khai báo nguồn)}.
-Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng.
-\par}
+Thêm hệ thống là đóng gói dữ liệu theo định dạng này rồi chạy bước kiểm tra ở trên.
+Mã nguồn theo giấy phép Apache-2.0; dữ liệu được phát hành trên Zenodo, mỗi phiên bản một DOI; bản v1 hiện còn ở dạng nháp.

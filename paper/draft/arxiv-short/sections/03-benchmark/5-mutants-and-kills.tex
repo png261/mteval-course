@@ -1,6 +1,5 @@
 % 03-benchmark / 5-mutants-and-kills — Bước 4–5: mutant và kill matrix
 % Người phụ trách: Nhóm 1
-% (Không có \subsection: nối tiếp mục "Độ phủ, mutant và kill matrix" ở 4-trace-collection.tex.)
 % Nguồn: subject_meta.json (mutants, ground_truth, seeded_faults), mutants_all.json (kills, crashes, reached) của 5 gói;
 %   độ ổn định: subject_meta.json kill_stability (200 ô mỗi gói, 11 gói): agree 2.185/2.200 (gói SQLite 07/12 giữ nguyên 195/200).
 %   DuckDB (06/12 tối) = gói toàn quần thể ~/chi/fullpop/pkg_0612 (14.328 = 14.363 - 35 loại: treo/OOM/quá 6 giờ); cùng script đếm gói cũ
@@ -14,19 +13,22 @@
 %   DuckDB "2.015" của bản review là kill_cells_removed (lọc theo cặp hợp lệ, 291->125), KHÔNG phải chạy lại fork-server: đã bỏ.
 %   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615,
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
+% 08/12: tách thành tiểu mục riêng; thứ tự: sinh mutant -> kill -> đáp án -> mutant dư thừa/tương đương.
+%   CVC4 chuyển sang 1-subjects; chạy lại fork-server và 2.185/2.200 chuyển sang 6-quality-and-format;
+%   bỏ câu "đề xuất báo cáo trên cả tập mutant tối thiểu" (thuộc Mục V) và câu "tập mutant chỉ đại diện cho lỗi toán tử mô tả được" (Mục VI đã nêu).
+\subsection{Mutant và kill matrix (Bước 4--5)}
 \label{sec:kills}
-{\color{blue}
-Mutant được sinh bằng Mull~\cite{denisov2018mull}, lấy toàn bộ quần thể cho mọi hệ thống (với grep và ba hệ thống lớn, mutant trên dòng không cặp nào chạy qua được ghi là không bị kill).
-\textcolor{green!50!black}{Ba hệ thống lớn dùng tập toán tử mặc định của Mull (\texttt{cxx\_default}) như Ba và cộng sự~\cite{ba2026mc}; ở SQLite và DuckDB, 33 trong 19.361 và 35 trong 14.363 mutant bị loại vì làm treo chương trình, hết bộ nhớ hoặc chạy quá 6 giờ, nên còn 19.328 và 14.328. SIR và grep dùng tập toán tử đầy đủ (\texttt{cxx\_all}), nên khi so sánh giữa các tầng quy mô cần lưu ý hai tập toán tử khác nhau.}
-CVC4, hệ thống lớn thứ tư của Ba và cộng sự, không được đưa vào: theo một mẫu đã chạy, toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ-worker.
-
-\textcolor{green!50!black}{\emph{Sinh hết hay lấy mẫu.} Với một tập toán tử cố định, Mull liệt kê đủ mọi mutant bậc một, nên quần thể mutant là hữu hạn và xác định. Mutant không được cặp nào chạy tới thì không thể bị kill, nên chạy hết các mutant được chạy tới cho kết quả như chạy toàn bộ quần thể: SQLite, DuckDB, Z3 và grep đã được chạy theo cách này (lần lượt 6.112, 4.053, 1.306 và 1.586 mutant được chạy tới). Sinh thêm mutant không loại được hai giới hạn: tập mutant chỉ đại diện cho các lỗi mà toán tử mô tả được, và mutant tương đương nói chung không thể xác định hết; phép thử TCE~\cite{papadakis2015tce} loại được một phần mutant tương đương với chi phí thấp nhưng chưa được áp dụng.}
+Mutant được sinh bằng Mull~\cite{denisov2018mull} cho toàn bộ quần thể của mọi hệ thống.
+Ba hệ thống lớn dùng tập toán tử mặc định của Mull (\texttt{cxx\_default}) như Ba và cộng sự~\cite{ba2026mc}; ở SQLite và DuckDB, 33 trong 19.361 và 35 trong 14.363 mutant bị loại vì làm treo chương trình, hết bộ nhớ hoặc chạy quá 6 giờ, nên còn 19.328 và 14.328. SIR và grep dùng tập toán tử đầy đủ (\texttt{cxx\_all}), nên khi so sánh giữa các tầng quy mô cần lưu ý hai tập toán tử khác nhau.
+Với một tập toán tử cố định, Mull liệt kê đủ mọi mutant bậc một, nên quần thể mutant là hữu hạn và xác định.
+Mutant không được cặp nào chạy tới thì không thể bị kill, nên chỉ các mutant được chạy tới cần chạy thật, còn lại được ghi là không bị kill; ở SQLite, DuckDB, Z3 và grep, số mutant được chạy tới lần lượt là 6.112, 4.053, 1.306 và 1.586.
 
 Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
-Đáp án mặc định không tính ô có crash, vì 23\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này; và vì trên hệ thống lớn chỉ 20--32\% mutant được cặp nào đó chạy tới (SIR: 92--100\%, grep: 53\%), mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}).
-\textcolor{green!50!black}{Số mutant bị kill vì vậy giảm từ 960 xuống 735 (SQLite) và từ 940 xuống 615 (DuckDB). Ở Z3, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96. Trước đó, các ô kill của SQLite (chạy bằng fork-server) đã được chạy lại bằng Mull thường, và 18.180 trong 387.407 ô không tái hiện được bị loại.}
-Chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô.
+Đáp án mặc định không tính ô có crash, vì 23\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này.
+Số mutant bị kill vì vậy giảm từ 960 xuống 735 (SQLite) và từ 940 xuống 615 (DuckDB). Ở Z3, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
+Trên hệ thống lớn chỉ 20--32\% mutant được cặp nào đó chạy tới (SIR: 92--100\%, grep: 53\%), nên mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}).
 
-\textcolor{green!50!black}{\emph{Mutant dư thừa.} Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác. Chỉ 14--73\% mutant bị kill là mutant tối thiểu~\cite{papadakis2016threats} (vd.\ grep 53/368, tcas 36/49), nên một lỗi có thể bị đếm nhiều lần và thứ hạng các tiêu chí có thể đổi; chúng tôi đề xuất báo cáo kết quả trên cả tập mutant đầy đủ và tập mutant tối thiểu.}
-Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR; chưa có bước lọc mutant tương đương.
-\par}
+\emph{Mutant dư thừa và mutant tương đương.} Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
+Chỉ 14--73\% mutant bị kill là mutant tối thiểu~\cite{papadakis2016threats} (vd.\ grep 53/368, tcas 36/49), nên một lỗi có thể bị đếm nhiều lần và thứ hạng các tiêu chí có thể đổi.
+Mutant tương đương chưa được lọc; phép thử TCE~\cite{papadakis2015tce} loại được một phần với chi phí thấp nhưng chưa được áp dụng.
+Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR.
