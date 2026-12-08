@@ -29,6 +29,7 @@
 \usepackage{booktabs,multirow,tabularx}
 \usepackage[table]{xcolor}
 \usepackage{comment}
+\usepackage[normalem]{ulem}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
@@ -59,6 +60,10 @@
 \newcommand{\covbranch}{\textit{cov\_branch}}
 \newcommand{\mc}{\textit{MC}}
 \newcommand{\RQ}[1]{\textbf{RQ#1}}
+% Đánh dấu chỉnh sửa khi chưa chốt: \them = chữ thêm (đỏ), \xoa = chữ xoá (đỏ, gạch ngang).
+% Khi chốt: xoá hẳn phần \xoa{...}, bỏ vỏ \them{...} cho chữ về đen.
+\newcommand{\them}[1]{\textcolor{red}{#1}}
+\newcommand{\xoa}[1]{\textcolor{red}{\sout{#1}}}
 
 % ---------- Tiêu đề ----------
 % Tiêu đề theo mẫu RCAEval ("<Tên>: A Benchmark for <bài toán> of <hệ thống> with <dữ liệu>"),

@@ -14,5 +14,6 @@ Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần 
 Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant được chạy tới.
 
 \textit{Tính hợp lệ ngoại tại.}
-Benchmark hiện chỉ gồm chương trình C/C++, năm hệ thống thuộc bốn thể loại và hai tầng quy mô; tầng trung bình, SMT solver và trình biên dịch chưa có dữ liệu (Bảng~\ref{tab:subjects}).
+Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
+CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, không được đưa vào vì chạy toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ trên một tiến trình.
 Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.
