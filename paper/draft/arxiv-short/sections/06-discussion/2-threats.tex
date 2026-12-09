@@ -1,12 +1,13 @@
 % 06-discussion / 2-threats
 % Người phụ trách: TODO
 % Chỉ nêu các mối đe doạ không phụ thuộc kết quả. Số liệu crash/reached: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
-% "dựng theo mô tả thứ cấp": cột Verification của BCMD/BFHD trong code/docs/REGISTRY.md.
+% Cao 2013: công thức trong code/mteval/metrics/distance/_distances.py khớp Mục II-B của bản accepted manuscript
+%   (Swinburne, doi 10.25916/sut.26215733), đối chiếu 2026-12-09; REGISTRY.md cần cập nhật cột Verification.
 \subsection{Các mối đe doạ tính hợp lệ}
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng nhiều giá trị $k$, nhiều seed và khoảng tin cậy bootstrap \TODO{ghi giá trị $k$, seed đã chốt}.
-Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và các biến thể khoảng cách của Cao và cộng sự được dựng theo mô tả thứ cấp vì không truy cập được bài gốc.
+Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
 
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.

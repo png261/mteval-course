@@ -7,8 +7,8 @@
   author  = {J. Ba and Y. Jiang and M. Rigger},
   title   = {Metamorphic Coverage},
   journal = {Proc. ACM Softw. Eng.},
-  volume  = {3}, number = {ISSTA}, pages = {ISSTA013}, year = {2026},
-  doi     = {10.1145/3832104}}
+  volume  = {3}, number = {ISSTA}, pages = {293--315}, year = {2026},
+  note    = {Art. ISSTA013}, doi = {10.1145/3832104}}
 % [2]
 @inproceedings{cao2013correlation,
   author    = {Y. Cao and Z. Q. Zhou and T. Y. Chen},
@@ -106,9 +106,9 @@
   author = {A. Fu and C.-a. Sun and J. Zhang and H. Liu},
   title  = {Test Adequacy for Metamorphic Testing: Criteria, Measurement, and Implication},
   howpublished = {arXiv:2412.20692}, year = {2024}}
-% [18] TODO: full author names missing in outline
+% [18]
 @misc{li2026semantic,
-  author = {Li and Yang and Liu and Yan},
+  author = {M. Li and X. Yang and J. Liu and S. Yan},
   title  = {A Semantic Mutation Metric for Metamorphic Relation Adequacy in Scientific Computing Programs},
   howpublished = {arXiv:2605.17437}, year = {2026}}
 
@@ -203,9 +203,9 @@
   title   = {A Hitchhiker's Guide to Statistical Tests for Assessing Randomized Algorithms in Software Engineering},
   journal = {Softw. Test. Verif. Reliab.}, volume = {24}, number = {3}, pages = {219--250}, year = {2014},
   doi     = {10.1002/stvr.1486}}
-% [34] TODO: full author list ("và cộng sự" in outline)
+% [34]
 @book{wohlin2024experimentation,
-  author    = {C. Wohlin and others},
+  author    = {C. Wohlin and P. Runeson and M. H{\"o}st and M. C. Ohlsson and B. Regnell and A. Wessl{\'e}n},
   title     = {Experimentation in Software Engineering},
   edition   = {2nd}, publisher = {Springer}, year = {2024},
   doi       = {10.1007/978-3-662-69306-3}}
@@ -249,10 +249,10 @@
   title  = {Automated Techniques for Prioritization of Metamorphic Relations for Effective Metamorphic Testing},
   school = {Montana State University}, year = {2022},
   url    = {https://scholarworks.montana.edu/handle/1/17406}}
-% [41] TODO: title missing in outline
+% [41]
 @article{srinivasan2024electronics,
   author  = {M. Srinivasan and U. Kanewala},
-  title   = {TODO},
+  title   = {Improving Early Fault Detection in Machine Learning Systems Using Data Diversity-Driven Metamorphic Relation Prioritization},
   journal = {Electronics}, volume = {13}, number = {17}, pages = {3380}, year = {2024},
   doi     = {10.3390/electronics13173380}}
 % [42]
@@ -304,15 +304,19 @@
   doi     = {10.1007/s10664-019-09778-7}}
 % [50] Existing MT artifacts (split into one entry each)
 @misc{srinivasan2024artifact,
-  author = {M. Srinivasan}, title = {Artifact (Zenodo)}, year = {2024},
+  author = {M. Srinivasan}, title = {Metamorphic Relation Prioritization},
+  howpublished = {Zenodo}, year = {2024},
   doi    = {10.5281/zenodo.10936377}}
 @misc{li2026artifact,
-  author = {M. Li and others}, title = {Artifact (Zenodo)}, year = {2026},
+  author = {M. Li and X. Yang and J. Liu and S. Yan},
+  title  = {A Semantic Mutation Metric for Metamorphic Relation Adequacy in Scientific Computing Programs (artifact)},
+  howpublished = {Zenodo, phiên bản v0.1.0}, year = {2026},
   doi    = {10.5281/zenodo.20250665}}
-% TODO: outline DOI 21203937 vs code/README.md DOI 21203424 — check which is correct
+% 21203937 = DOI của phiên bản 1.0.1; 21203424 (code/README.md) = concept DOI (mọi phiên bản). Cả hai đúng.
 @misc{defect4mr2026artifact,
-  key    = {Defect4MR},
-  title  = {{Defect4MR} v1.0.1}, howpublished = {Zenodo}, year = {2026},
+  author = {M. Li and X. Yang and J. Liu and S. Yan},
+  title  = {{Defect4MR}: An Industrial-Grade Benchmark of Real, Reproduced Defects for Metamorphic Relation Research},
+  howpublished = {Zenodo, phiên bản 1.0.1}, year = {2026},
   doi    = {10.5281/zenodo.21203937}}
 @misc{mteval2026dataset,
   author = {{Nguyễn Hữu Phương} and {Nguyễn Khánh Chi} and {Dương Minh Đức} and {Vũ Thị Hạnh Trang} and
@@ -323,7 +327,7 @@
   doi    = {10.5281/zenodo.24424157}}
 @misc{mtregression2023artifact,
   key    = {Metamorphic},
-  title  = {Metamorphic Testing Meets Regression Testing (artifact)}, howpublished = {Zenodo}, year = {2023},
+  title  = {Supplementary Materials of the Paper Entitled ``Metamorphic Testing Meets Regression Testing: {A} Case Study of Scientific Software Maintenance''}, howpublished = {Zenodo}, year = {2023},
   doi    = {10.5281/zenodo.7601725}}
 @misc{ba2026mcartifact,
   author = {J. Ba and Y. Jiang and M. Rigger},
@@ -345,32 +349,37 @@
 @inproceedings{rigger2020norec,
   author    = {M. Rigger and Z. Su},
   title     = {Detecting Optimization Bugs in Database Engines via Non-Optimizing Reference Engine Construction},
-  booktitle = {Proc. ESEC/FSE}, year = {2020},
+  booktitle = {Proc. ESEC/FSE}, pages = {1140--1152}, year = {2020},
   doi       = {10.1145/3368089.3409710}}
-% TODO: the PDF in references/ is a preprint without volume/article/DOI; add them from the publisher page.
+% Volume/DOI checked on Crossref (2026-12-09).
 @article{rigger2020tlp,
   author  = {M. Rigger and Z. Su},
   title   = {Finding Bugs in Database Systems via Query Partitioning},
-  journal = {Proc. ACM Program. Lang. (OOPSLA)}, year = {2020}}
-% Checked against references/Denisov_Mull_ICSTW2018.pdf (arXiv:1908.01540); TODO: pages/DOI from the ICSTW proceedings.
+  journal = {Proc. ACM Program. Lang.}, volume = {4}, number = {OOPSLA}, pages = {1--30}, year = {2020},
+  doi     = {10.1145/3428279}}
+% Checked against references/Denisov_Mull_ICSTW2018.pdf (arXiv:1908.01540); pages/DOI from Crossref.
 @inproceedings{denisov2018mull,
   author    = {A. Denisov and S. Pankevich},
   title     = {Mull It Over: Mutation Testing Based on {LLVM}},
-  booktitle = {Proc. ICSTW}, year = {2018}}
+  booktitle = {Proc. ICSTW}, pages = {25--31}, year = {2018},
+  doi       = {10.1109/ICSTW.2018.00024}}
 
-% --- Nhóm 1 (Mục III) ---
+% --- Nhóm 1 (Mục III) --- (tên, số trang và DOI đã đối chiếu Crossref 2026-12-09)
 % TODO: chưa có PDF trong references/; đối chiếu với trang nhà xuất bản rồi thêm PDF.
 @article{do2005sir,
   author  = {H. Do and S. Elbaum and G. Rothermel},
   title   = {Supporting Controlled Experimentation with Testing Techniques: An Infrastructure and its Potential Impact},
-  journal = {Empir. Softw. Eng.}, volume = {10}, number = {4}, pages = {405--435}, year = {2005}}
+  journal = {Empir. Softw. Eng.}, volume = {10}, number = {4}, pages = {405--435}, year = {2005},
+  doi     = {10.1007/s10664-005-3861-2}}
 % TODO: chưa có PDF trong references/; đối chiếu với trang nhà xuất bản rồi thêm PDF.
 @article{xie2013slice,
   author  = {X. Xie and W. E. Wong and T. Y. Chen and B. Xu},
   title   = {Metamorphic Slice: An Application in Spectrum-Based Fault Localization},
-  journal = {Inf. Softw. Technol.}, volume = {55}, number = {5}, pages = {866--879}, year = {2013}}
+  journal = {Inf. Softw. Technol.}, volume = {55}, number = {5}, pages = {866--879}, year = {2013},
+  doi     = {10.1016/j.infsof.2012.08.008}}
 % TODO: chưa có PDF trong references/; đối chiếu với trang nhà xuất bản rồi thêm PDF.
 @inproceedings{winterer2020yinyang,
   author    = {D. Winterer and C. Zhang and Z. Su},
   title     = {Validating {SMT} Solvers via Semantic Fusion},
-  booktitle = {Proc. PLDI}, pages = {718--730}, year = {2020}}
+  booktitle = {Proc. PLDI}, pages = {718--730}, year = {2020},
+  doi       = {10.1145/3385412.3385985}}
