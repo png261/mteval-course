@@ -10,9 +10,10 @@ Các cách đo được cài đặt lại từ bài gốc nên có thể sai kh�
 
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
-Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash (25\% trên SQLite và 35\% trên DuckDB), nên chúng tôi dùng kill matrix chỉ tính vi phạm MR không kèm crash.
+Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash (23\% trên SQLite và 35\% trên DuckDB), nên chúng tôi dùng kill matrix chỉ tính vi phạm MR không kèm crash.
 Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant được chạy tới.
 
 \textit{Tính hợp lệ ngoại tại.}
-Benchmark hiện chỉ gồm chương trình C/C++, năm hệ thống thuộc bốn thể loại và hai tầng quy mô; tầng trung bình, SMT solver và trình biên dịch chưa có dữ liệu (Bảng~\ref{tab:subjects}).
+Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
+CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, không được đưa vào vì chạy toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ trên một tiến trình.
 Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.

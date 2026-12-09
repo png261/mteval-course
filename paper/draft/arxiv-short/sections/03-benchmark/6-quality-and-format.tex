@@ -3,14 +3,42 @@
 % Nguồn: kiểm tra 06/12/2026 trên đúng 12 tarball đã công bố (MD5 = Zenodo): mọi file khớp MANIFEST.sha256, không file ngoài
 %   MANIFEST, mọi ô kill nằm trong cặp hợp lệ, faults/orig.json không kill (8 gói SIR/grep). Script: scratchpad srv_check.py.
 %   tcas 91% cặp có độ phủ hai bên giống hệt: cột Audit của code/README.md (dữ liệu tcas không đổi).
-\subsection{Kiểm định, định dạng và giấy phép}
+% 08/12: chuyển từ 5-mutants-and-kills sang: chạy lại ô kill fork-server (subject_meta kill_verification) và 2.185/2.200 (kill_stability).
+%   Bỏ nửa câu "thêm cách đo là viết lớp Python có @register_metric, kèm khai báo bài gốc..." (thuộc framework, Mục IV).
+% 08/12 tối: thêm bốn tiêu chí kiểm chứng (Bảng tab:checks, nguồn và số chi tiết trong tables/table5-checks.tex).
+%   (3) độ phủ/MC/MS trung bình theo MR (expected_metrics.json, suite 1-10; Z3 gồm cả SAE như báo cáo 27/11):
+%   SQLite line 18,9-20,6 MC 1,05-2,27 MS 0,63-2,10 (NoREC 0,63) | Ba Table 4: 21,8-22,8 / 1,4-2,9 / 1,6-2,5;
+%   DuckDB 23,4-25,7 / 3,0-4,6 / 0,58-2,20 (NoREC 0,58) | Ba 20,4-21,5 / 3,4-6,0 / 1,7-2,6;
+%   Z3 18,2-19,2 / 10,5-12,3 / 0,28-0,70 | Ba 14,8-16,5 / 2,8-4,1 / 0,01. Số Ba lấy từ báo cáo 27/11 (Bảng 4).
+%   SIR: số test nguồn = Xie 2013 Table 2 (tcas 1.608, tot_info 1.052, replace 5.542, schedule 2.650, schedule2 2.710,
+%   print_tokens 4.130, print_tokens2 4.115) theo báo cáo 27/11 (pairs không đổi).
+%   NoREC MS tính cả ô crash: SQLite 6,25%, DuckDB 4,36% (mọi MR 4,4-7,1%) -> xa Ba hơn, nên không phải do cách đếm crash.
+%   Ngưỡng (Bảng 3 báo cáo 27/11). Harness/kit 66/66, 66/66, 33/33 và fault matrix SIR 99,85-100%: báo cáo 27/11
+%   (make_kiemchung_pdf_27-11.py LAYERS), không phụ thuộc tập mutant.
+%   (4) 08/12 19:17-19:20: ~/chi/kc_0812/levelA_0812.sh = check_package (recheck_2811) trên 11 tarball MD5 = Zenodo:
+%   MANIFEST, schema, expected_metrics max diff 0, fetch_inputs + --inputs OK (log ~/chi/kc_0812/levelA/log.txt).
+%   Dựng lại độ phủ trên server khác (mức B, 27-28/11, báo cáo 27/11): SIR, grep mọi cặp khớp; SQLite 6/6, Z3 3/3 bộ test khớp,
+%   DuckDB 6/6 lệch 5-9 dòng (số nhân CPU).
+%   Mức C (anh Việt 28/11, print_tokens2 29/11; báo cáo 27/11): tcas 100%, tot_info 99,999%, replace 97,75% (ô không ổn định),
+%   schedule 100%, schedule2 99,98% ô (code repo dùng tỉ lệ 0,999, sửa về 1,00 mới trùng); print_tokens 135/158 mutant (gói chạy bằng
+%   runner cũ), print_tokens2 153/157 (4 mutant crash mọi cặp thì treo khi chạy lại). Kiểm 08/12: pairs, clean, mảng độ phủ và
+%   kills/crashes/timedout của 7 gói SIR hiện tại trùng nội dung với bản 27-28/11 (mteval_release/out_schema_v1); gói mới chỉ thêm
+%   line_count, branch_count và trường aborted_after_timeouts. pairs/clean/elements của SQLite, DuckDB, Z3, grep hiện tại trùng SHA-256 với gói 03/12.
+\subsection{Kiểm tra và đóng gói (Bước 6)}
 \label{sec:quality}
-{\color{blue}
-Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 12 gói đều đạt.
-\textcolor{green!50!black}{Audit cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.}
+Mỗi gói được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
+Bước kiểm tra cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
 Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
-Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói\textcolor{green!50!black}{ và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc}.
+Kill của SQLite được chạy bằng fork-server (phần đầu chung của hai bên chạy một lần, rồi tách tiến trình cho từng bên), nên mọi ô kill được chạy lại bằng Mull thường, và 18.180 trong 387.407 ô không tái hiện được bị loại.
+
+Vì chưa có bộ tiêu chí chuẩn cho dữ liệu dùng để đánh giá tiêu chí đủ trong MT, các gói còn được kiểm chứng theo bốn tiêu chí với ngưỡng do nhóm đặt, dựa trên cách làm của các bộ dữ liệu lỗi như Defects4J~\cite{just2014defects4j}.
+(1)~\emph{Nhãn kill đúng}: script chạy test của ba hệ lớn cho đúng kết quả mà artifact của Ba và cộng sự kỳ vọng (66/66 trường hợp ở mỗi DBMS, 33/33 ở Z3), bản build SIR cho đúng ma trận lỗi SIR công bố (99,85--100\%), không ô kill nào nằm trên cặp không hợp lệ hay trên cặp không chạy qua dòng của mutant, chương trình gốc không bị kill, các cặp hợp lệ phát hiện được 75 trong 132 lỗi cài sẵn của SIR, và chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở ít nhất 195 ô (ngưỡng 190; tổng 2.185/2.200).
+(2)~\emph{Đáp án phân biệt được các bộ test}, với ngưỡng là toàn quần thể mutant hoặc ít nhất 1.000 mutant, ít nhất 30 mutant bị kill, không bộ test nào có MS bằng 0 hay 100\%, và 10 bộ test của mỗi MR cho ít nhất 3 giá trị MS khác nhau: cả 11 gói đều đạt, gói ít nhất có 42 mutant bị kill.
+(3)~\emph{Khớp bài gốc}, với ngưỡng độ phủ dòng lệch không quá 15\%, MC không quá 50\% và MS trong khoảng 2 lần so với số đã công bố, hoặc lệch nhưng rõ nguyên nhân: số test nguồn của bảy chương trình SIR trùng với Xie và cộng sự~\cite{xie2013slice}; độ phủ dòng trung bình theo MR của ba hệ lớn lệch khoảng 2--4 điểm phần trăm so với Bảng~4 của Ba và cộng sự~\cite{ba2026mc}; Z3 vượt ngưỡng ở MC và MS, do pool cặp test của Ba không được công bố và hai bên của cặp khiến Z3 chạy các engine khác nhau; MS của NoREC (0,6\%) thấp hơn khoảng 2,5 lần so với mức thấp nhất của Ba (1,6\%) và chưa rõ nguyên nhân.
+(4)~\emph{Tái lập được}, với ngưỡng là gói đủ file theo schema, qua bước kiểm tra và tính lại được trên máy khác: kiểm tra lại cả 11 gói từ bản trùng MD5 với Zenodo, mọi file khớp \texttt{MANIFEST.sha256}, các chỉ số tham chiếu (độ phủ, MC, MS của từng bộ test) tính lại từ dữ liệu khớp tuyệt đối, và script kèm gói tải đủ input của SIR và grep; độ phủ dựng lại trên một server khác trùng ở mọi cặp của SIR và grep, và lệch không quá 9 dòng ở các bộ test được kiểm của hệ lớn; bảy gói SIR dựng lại từ mã nguồn trên một server khác trùng từng byte về cặp và độ phủ (schedule2 sau khi sửa một hằng số trong script sinh cặp), kill trùng ở 97,75--100\% số ô, riêng print\_tokens và print\_tokens2 trùng ở 135/158 và 153/157 mutant.
+
+Mỗi gói gồm các cặp kèm nhãn MR (\texttt{pairs.json}, \texttt{mr\_spec.json}), tính hợp lệ của cặp (\texttt{clean.json}), độ phủ từng bên (\texttt{elements.npz}), kết quả từng mutant (\texttt{mutants\_all.json}) và metadata về nguồn gốc và công cụ (\texttt{subject\_meta.json}); mã nguồn SIR và grep được tải về bằng script kèm gói và được kiểm tra SHA-256, vì gói không phân phối lại mã gốc.
+Mô tả đầy đủ từng trường có trong tài liệu schema và datasheet ở kho mã nguồn.
 Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường \texttt{deviations} và \texttt{limitations} của \texttt{subject\_meta.json}.
-Thêm hệ thống là đóng gói theo định dạng này; thêm cách đo là viết một lớp Python có \texttt{@register\_metric}\textcolor{green!50!black}{, kèm khai báo bài gốc và mức trung thành với bài gốc (bộ test của dự án từ chối cách đo không khai báo nguồn)}.
-Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng.
-\par}
+Thêm hệ thống là đóng gói dữ liệu theo định dạng này rồi chạy bước kiểm tra ở trên.
+Mã nguồn theo giấy phép Apache-2.0; dữ liệu được phát hành trên Zenodo, mỗi phiên bản một DOI.
