@@ -1,8 +1,10 @@
-% 03-benchmark — đoạn mở đầu. Xanh dương: nguyên văn main.pdf (Chi). Xanh lá: Trang bổ sung.
-% Số liệu: code/experiments/outputs/table3_subjects_12pkg.md (Chi, 07182cb).
-\chiblue{\mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 55.092 cặp test (51.633 cặp hợp lệ) và 13.467 mutant, đóng thành 12 gói dữ liệu (Bảng~\ref{tab:subjects}).
+% 03-benchmark — đoạn mở đầu của mục
+% 08/12: bỏ câu "Mã băm của từng ảnh..." (chỉ 3 mã: dc_sqlite cho SQLite/grep/SIR, dc_duckdb, dc_z3; là ID ảnh cục bộ, ảnh không công bố).
+% Người phụ trách: Nhóm 1
+% Số liệu: 11 gói trên Zenodo 24424157 (v1.0, công bố 09/12/2026; MD5 khớp, kiểm 06-07/12/2026; bản trên server quynd ~/chi/counts_0312/pkg,
+%   Z3: ~/chi/fullpop/pkg_0412): 52.092 cặp, 49.604 hợp lệ (clean.json status pass), 44.403 mutant (mutants_all.json; DuckDB toàn quần thể ~/chi/fullpop/pkg_0612,
+%   SQLite toàn quần thể ~/chi/fullpop/pkg_0712, grep toàn quần thể ~/chi/grepfull_0612). CVC4 bỏ 07/12.
+\mteval{} gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test (49.604 cặp hợp lệ) và 44.403 mutant, đóng thành 11 gói dữ liệu (Bảng~\ref{tab:subjects}) và công bố trên Zenodo~\cite{mteval2026dataset}.
 Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và chạy tất định.
-Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}); chỉ Bước~1--2 phụ thuộc vào miền, các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34) trong các ảnh Docker cố định phiên bản.}
-\trangadd{Mã băm của từng ảnh được ghi trong \texttt{subject\_meta.json}.}
-
+Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}), mỗi bước được mô tả ở một tiểu mục dưới đây; chỉ Bước~1--2 phụ thuộc vào từng hệ thống, các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34) trong các ảnh Docker cố định phiên bản.
 \input{figures/fig1-overview}
