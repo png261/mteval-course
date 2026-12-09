@@ -6,25 +6,24 @@
 % Câu 1 — Bối cảnh; Câu 2 — Khoảng trống. (Abstract không trích dẫn.)
 Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, kéo theo nhu cầu đo độ đủ của bộ test MT, tức là bộ test có khả năng phát hiện lỗi tốt đến đâu.
 Tuy nhiên, các tiêu chí độ đủ dành cho MT hiện được đánh giá riêng rẽ, phần lớn trên chương trình nhỏ, không kiểm soát kích thước bộ test và không dùng chung một bộ dữ liệu, nên chưa thể biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
+% Câu 3 — Đóng góp dataset (số liệu: Bảng~\ref{tab:subjects}, Zenodo v1.0); Câu 4 — Đóng góp framework.
+Chúng tôi giới thiệu \mteval{}, bộ benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR (49.604 cặp hợp lệ), độ phủ của từng bên trong cặp và kill matrix giữa cặp test và 44.403 mutant.
+Trên bộ dữ liệu này, framework \mteval{} so sánh bảy cách đo thuộc năm nhóm, lấy từ sáu công trình đã công bố, với cùng đáp án và cùng kích thước bộ test, bằng tương quan Kendall giữa giá trị cách đo và mutation score.
 \begin{tomtat}
-\textbf{Còn lại:} câu 3--6 (hai câu đầu đã viết ở trên). \textbf{Mục tiêu:} một đoạn duy nhất để người đọc biết bài giải quyết vấn đề gì, đóng góp gì và kết quả chính.\\
+\textbf{Còn lại:} câu 5--6 (câu 1--4 đã viết ở trên). \textbf{Mục tiêu:} một đoạn duy nhất để người đọc biết bài giải quyết vấn đề gì, đóng góp gì và kết quả chính.\\
 \textbf{Độ dài:} 150--200 từ, 6 câu, không trích dẫn, không công thức.
 
 \textbf{Dàn ý:}
 \begin{enumerate}
-  \item \textit{Đóng góp dataset (1 câu):} \mteval{} gồm \TODO{5} hệ thống C/C++ thuộc \TODO{4} thể loại và 2 tầng quy mô, \TODO{20.559} cặp test gắn nhãn MR, độ phủ từng bên và kill matrix cặp $\times$ mutant.
-  \item \textit{Đóng góp framework (1 câu):} so sánh 7 cách đo (5 nhóm, 6 công trình) trên cùng dữ liệu với giao thức lấy mẫu kích thước cố định và Kendall $\tau_b$.
   \item \textit{Kết quả (1--2 câu):} cách đo nào vượt \covline{} (Bảng~\ref{tab:rq1}) và xu hướng theo số MR trong bộ test (Hình~\ref{fig:rq2}); có số cụ thể.
   \item \textit{Công bố (1 câu, ngoài khung này):} dòng link GitHub/Zenodo bên dưới đã có sẵn.
 \end{enumerate}
 \textbf{Số liệu lấy từ:}
 \begin{itemize}
-  \item số hệ thống, số cặp, số mutant: \texttt{code/experiments/outputs/table1\_benchmark\_census.md}
   \item kết quả: Bảng~\ref{tab:rq1} (sau khi chạy thực nghiệm).
 \end{itemize}
 \textbf{Lưu ý:}
 \begin{itemize}
-  \item Không viết "3 tầng quy mô" hay nhắc TVM/Z3/CVC4/grep: bản v1-preview chỉ có SQLite, DuckDB, tcas, tot\_info, replace.
   \item Abstract trên form arXiv phải là tiếng Anh (tối đa 1.920 ký tự): dịch đoạn này sau khi chốt.
 \end{itemize}
 \textbf{Xong khi:} mỗi câu ứng với một ý trên, mọi con số khớp với bảng trong bài.
