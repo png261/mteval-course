@@ -1,0 +1,11 @@
+% 05-evaluation / 6-tv2-summary — bản RÚT GỌN (~0,3 trang) của toàn bộ phần TV2, dùng khi bài chỉ có 4 trang.
+% Người phụ trách: TV2 (A. Quang Anh)
+% Dùng MỘT TRONG HAI: (a) file này + Bảng~\ref{tab:tv2-delta} (\input{tables/table5-tv2-delta}), hoặc (b) bản đầy đủ 4-tv2-delta + 5-tv2-mechanism.
+% Cần: \input{tables/tv2-numbers}; định nghĩa cách đo ở 04-framework/4-tv2-measures (hoặc rút còn Công thức~\eqref{eq:mc}).
+\subsection{Cách đo vi sai và khoảng cách của TV2}
+\label{sec:tv2-summary}
+Trên \tvNsubj{} hệ thống, \tvNsuitesCell{} bộ test mỗi ô, $k\in\{25,100\}$, Within-MR và Cross-MR, \textbf{không cách đo nào hơn \covline{} có ý nghĩa sau Holm} (\tvNholm{}/\tvNcmp{} phép so sánh; Bảng~\ref{tab:tv2-delta}).
+Nhóm MC có hướng tốt nhất: ở Cross-MR, $k=100$, \texttt{MC\_line} hơn \covline{} \tvMClineXHdD{} (CI 95\% [\tvMClineXHdLo; \tvMClineXHdHi]), dương ở \tvMClineXHdNp{}/\tvMClineXHdNs{} hệ thống, nhưng $p_{\text{Holm}}=\tvMClineXHdP$; trong từng MR lợi thế gần như biến mất ($\Delta\tau$ từ \tvMCwmrMin{} đến \tvMCwmrMax{}).
+$\tau_b$ ở Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo, còn tầng quy mô, số MR và $k$ không đổi $\tau_b$ có ý nghĩa với \tvNsubj{} hệ thống.
+Odds ratio Mantel--Haenszel của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]) chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
+Ba meta-metric (\texttt{fault\_revelation\_lift}, \texttt{saturation\_rate}, \texttt{false\_security\_rate}) suy biến vì đầu vào chứ không do lỗi tính toán, nên không dùng được trên dữ liệu này.
