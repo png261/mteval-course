@@ -47,6 +47,7 @@
 \newcommand{\covbranch}{\textit{cov\_branch}}
 \newcommand{\mc}{\textit{MC}}
 \newcommand{\RQ}[1]{\textbf{RQ#1}}
+\newcommand{\bibversion}{version}  % used in the shared references.bib
 
 % ---------- Title ----------
 \title{\mteval: A Benchmark and Empirical Evaluation of\\ Test Adequacy Criteria for Metamorphic Testing}
@@ -77,6 +78,7 @@
 \input{sections/07-conclusion}
 
 \bibliographystyle{IEEEtran}
-\bibliography{../arxiv-short/references}
+{\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
+\bibliography{../arxiv-short/references}}
 
 \end{document}
