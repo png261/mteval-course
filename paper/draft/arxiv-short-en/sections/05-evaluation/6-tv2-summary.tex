@@ -1,0 +1,13 @@
+% 05-evaluation / 6-tv2-summary — CONDENSED version (~0.3 page) of the whole independent-analysis part, used when the paper has only 4 pages.
+% Use ONE OF: (a) this file + Table~\ref{tab:tv2-delta} (\input{tables/table5-tv2-delta}), or (b) the full version 4-tv2-delta + 5-tv2-mechanism.
+% Requires: \input{tables/tv2-numbers}; measure definitions in 04-framework/4-tv2-measures (or reduced to Eq.~\eqref{eq:mc}).
+\subsection{Cross-Check with an Independent Analysis}
+\label{sec:tv2-summary}
+To check whether the conclusion of Section~\ref{sec:rq1} depends on the analysis method, the differential and distance measures were re-scored with a second, separately implemented analysis: Cross-MR test suites distribute the $k$ pairs over the MRs according to a Dirichlet distribution instead of evenly, the ground truth is computed on the reached mutants, and $\Delta\tau$ relative to \covline{} is pooled directly across systems with random effects~\cite{dersimonian1986meta} and a Hartung--Knapp--Sidik--Jonkman CI~\cite{inthout2014hksj}.
+Because the designs differ, the estimates do not coincide with Table~\ref{tab:rq1}, but the two analyses reach the same conclusion.
+On \tvNsubj{} systems, with \tvNsuitesCell{} test suites per cell, $k\in\{25,100\}$, Within-MR and Cross-MR, \textbf{no measure is significantly better than \covline{} after Holm} (\tvNholm{}/\tvNcmp{} comparisons; Table~\ref{tab:tv2-delta}).
+The MC group has the best direction: at Cross-MR, $k=100$, \texttt{MC\_line} exceeds \covline{} by \tvMClineXHdD{} (95\% CI [\tvMClineXHdLo; \tvMClineXHdHi]), positive in \tvMClineXHdNp{}/\tvMClineXHdNs{} systems, but $p_{\text{Holm}}=\tvMClineXHdP$; within each MR the advantage almost disappears ($\Delta\tau$ from \tvMCwmrMin{} to \tvMCwmrMax{}).
+$\tau_b$ at Cross-MR is lower than at Within-MR for \tvCrossTN{}/17 measures, whereas size tier, number of MRs and $k$ do not change $\tau_b$ significantly with \tvNsubj{} systems.
+The Mantel--Haenszel odds ratio~\cite{mantel1959statistical} of killing a mutant in the differential region versus the common region is \tvMHor{} (95\% CI [\tvMHlo; \tvMHhi]), which contains 1: the systems point in opposite directions (OR $>1$ in \tvMHgt{}, $<1$ in \tvMHlt{} systems).
+The variants \texttt{C\_pair}, \texttt{C\_sub}, \texttt{C\_diff\_entropy} and \texttt{ED\_cosine} in Table~\ref{tab:tv2-delta} are defined in the registry of the framework.
+\input{tables/table5-tv2-delta}

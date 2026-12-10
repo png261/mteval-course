@@ -2,6 +2,8 @@
 
 Vietnamese short paper (IEEEtran conference template, ≈4 pages), modelled on RCAEval (Pham et al., WWW'25 Companion, arXiv:2412.17015) and following `paper_outline.pdf`.
 
+The English version lives in [`../arxiv-short-en`](../arxiv-short-en) and mirrors this folder file by file. This folder is the source of truth: after changing a number or a claim here, make the same change there.
+
 ## Layout
 
 ```

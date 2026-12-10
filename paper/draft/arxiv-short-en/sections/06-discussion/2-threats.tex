@@ -1,0 +1,21 @@
+% 06-discussion / 2-threats
+% k, seeds, B: code/experiments/full_v1/common.py; mutant counts of Ba et al.: Section 4 of the original paper.
+% Only threats that do not depend on the results are listed. Crash/reached figures: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
+% Cao 2013: the formulas in code/mteval/metrics/distance/_distances.py match Section II-B of the accepted manuscript
+%   (Swinburne, doi 10.25916/sut.26215733); the Verification column of REGISTRY.md needs updating.
+\subsection{Threats to Validity}
+
+\textit{Internal validity.}
+The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
+The measures are re-implemented from the original papers and may therefore deviate; each measure is tested with the examples of the original paper when available, and the six distances of Cao et al. (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) have been checked against the definitions in the accepted manuscript of the original paper.
+
+\textit{Construct validity.}
+We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
+On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
+In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
+
+\textit{External validity.}
+The benchmark contains only C/C++ programs; the medium tier contains only grep, the large tier only three systems, and there is no compiler yet (Table~\ref{tab:subjects}).
+CVC4, the fourth large system of Ba et al.~\cite{ba2026mc}, is not included because running all of its 21,181 mutants takes about 2,800 hours on a single process.
+The number of mutants Mull generates in our build differs slightly from the numbers reported by Ba et al. (SQLite 19,361 versus 19,360, CVC4 21,181 versus 21,068; DuckDB and Z3 match exactly), and we have not yet identified the cause.
+The DBMS MRs are taken from SQLancer, so the conclusions may not apply to other MR families.
