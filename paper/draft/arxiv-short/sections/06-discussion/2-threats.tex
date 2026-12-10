@@ -1,12 +1,12 @@
 % 06-discussion / 2-threats
-% Người phụ trách: TODO
+% Người phụ trách: Nguyễn Hữu Phương (k, seed, B: code/experiments/full_v1/common.py; số mutant của Ba: Mục 4 bài gốc)
 % Chỉ nêu các mối đe doạ không phụ thuộc kết quả. Số liệu crash/reached: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
 % Cao 2013: công thức trong code/mteval/metrics/distance/_distances.py khớp Mục II-B của bản accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733), đối chiếu 2026-12-09; REGISTRY.md cần cập nhật cột Verification.
 \subsection{Các mối đe doạ tính hợp lệ}
 
 \textit{Tính hợp lệ nội tại.}
-Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng nhiều giá trị $k$, nhiều seed và khoảng tin cậy bootstrap \TODO{ghi giá trị $k$, seed đã chốt}.
+Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).
 Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
 
 \textit{Tính hợp lệ cấu trúc.}
@@ -17,4 +17,5 @@ Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy
 \textit{Tính hợp lệ ngoại tại.}
 Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
 CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, không được đưa vào vì chạy toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ trên một tiến trình.
+Số mutant Mull sinh ra trong bản build của chúng tôi lệch nhẹ so với số Ba và cộng sự báo cáo (SQLite 19.361 so với 19.360, CVC4 21.181 so với 21.068; DuckDB và Z3 trùng khớp), và chúng tôi chưa xác định được nguyên nhân.
 Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.

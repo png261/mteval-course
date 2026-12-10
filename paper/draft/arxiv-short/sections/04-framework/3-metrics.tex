@@ -6,13 +6,13 @@
 \label{sec:metrics}
 
 \textbf{Đáp án.}
-Khả năng phát hiện lỗi của một bộ test $T$ được đo bằng mutation score theo MT: mutant $\mu$ bị \emph{diệt} bởi cặp $p$ khi chạy $p$ trên $\mu$ vi phạm MR của $p$.
-Ô diệt đồng thời có crash hoặc timeout bị loại, vì crash ở một vế làm output khác đi và trông như vi phạm MR; mẫu số chỉ gồm các mutant mà ít nhất một cặp hợp lệ trong pool $P$ diệt được \cite{inozemtseva2014coverage}:
+Khả năng phát hiện lỗi của một bộ test $T$ được đo bằng mutation score theo MT: mutant $\mu$ bị \emph{kill} bởi cặp $p$ khi chạy $p$ trên $\mu$ vi phạm MR của $p$.
+Ô kill đồng thời có crash hoặc timeout bị loại, vì crash ở một bên làm output khác đi và trông như vi phạm MR; mẫu số chỉ gồm các mutant mà ít nhất một cặp hợp lệ trong pool $P$ kill được \cite{inozemtseva2014coverage}:
 \begin{gather*}
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-trong đó $\mathrm{kill}^{s}$ là ma trận diệt đã bỏ các ô có crash (\texttt{MS\_mt\_rel\_strict}).
+trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash (\texttt{MS\_mt\_rel\_strict}).
 Để kiểm tra độ nhạy theo đáp án, chúng tôi tính lại với bản không bỏ crash (\texttt{MS\_mt\_rel}) và bản chỉ tính trên tập mutant tối thiểu (\texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
 
 \textbf{Meta-metric.}
@@ -34,4 +34,4 @@ với $Y = \mathrm{MS}$ và $Z = \covline$, cho biết $X$ có mang thông tin \
 $p$-value của $\Delta\tau$ được hiệu chỉnh Holm \cite{holm1979simple} trong từng gói (mọi cách đo so với \covline).
 $\tau_b$ của các gói được gộp bằng random effects DerSimonian--Laird trên thang Fisher $z$ (xấp xỉ cho Kendall $\tau$), kèm CI 95\% và $I^2$ \cite{arcuri2014hitchhiker}.
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
-Mỗi cách đo được kiểm thử bằng unit test; các cách đo độ phủ, baseline và k-MR được đối chiếu với định nghĩa trong bài gốc, MC được đối chiếu với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm là bản chuyển từng dòng mã gốc của Feldt và cộng sự (chỉ đổi đơn vị thành một cặp test), còn các cách đo khoảng cách của Cao và cộng sự và các cách đo đa dạng văn bản không có mã gốc nên được cài theo công thức trong bài (CMD/FHD theo mô tả thứ cấp vì không truy cập được bài gốc); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
+Mỗi cách đo được kiểm thử bằng unit test; các cách đo độ phủ, baseline và k-MR được đối chiếu với định nghĩa trong bài gốc, MC được đối chiếu với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm là bản chuyển từng dòng mã gốc của Feldt và cộng sự (chỉ đổi đơn vị thành một cặp test), còn các cách đo khoảng cách của Cao và cộng sự và các cách đo đa dạng văn bản không có mã gốc nên được cài theo công thức trong bài (sáu khoảng cách của Cao và cộng sự đã được đối chiếu với bản thảo được chấp nhận của bài gốc); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)

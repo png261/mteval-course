@@ -2,10 +2,14 @@
 % Người phụ trách: TV2 (A. Quang Anh)
 % Dùng MỘT TRONG HAI: (a) file này + Bảng~\ref{tab:tv2-delta} (\input{tables/table5-tv2-delta}), hoặc (b) bản đầy đủ 4-tv2-delta + 5-tv2-mechanism.
 % Cần: \input{tables/tv2-numbers}; định nghĩa cách đo ở 04-framework/4-tv2-measures (hoặc rút còn Công thức~\eqref{eq:mc}).
-\subsection{Cách đo vi sai và khoảng cách của TV2}
+\subsection{Kiểm tra chéo bằng một phân tích độc lập}
 \label{sec:tv2-summary}
+% 10/12 (ghép vào bài chính): thêm đoạn dẫn nêu khác biệt thiết kế so với Mục V-A; nội dung và số liệu của TV2 giữ nguyên.
+Để kiểm tra kết luận ở Mục~\ref{sec:rq1} có phụ thuộc cách phân tích hay không, một thành viên khác của nhóm chấm lại các cách đo vi sai và khoảng cách bằng một quy trình riêng: bộ test Cross-MR chia $k$ cặp cho các MR theo phân phối Dirichlet thay vì chia đều, đáp án tính trên các mutant được chạy tới, và $\Delta\tau$ so với \covline{} được gộp trực tiếp qua các hệ thống bằng random effects~\cite{dersimonian1986meta} với CI kiểu Hartung--Knapp--Sidik--Jonkman~\cite{inthout2014hksj}.
+Vì khác thiết kế, các ước lượng không trùng với Bảng~\ref{tab:rq1}, nhưng hai phân tích đi đến cùng một kết luận.
 Trên \tvNsubj{} hệ thống, \tvNsuitesCell{} bộ test mỗi ô, $k\in\{25,100\}$, Within-MR và Cross-MR, \textbf{không cách đo nào hơn \covline{} có ý nghĩa sau Holm} (\tvNholm{}/\tvNcmp{} phép so sánh; Bảng~\ref{tab:tv2-delta}).
 Nhóm MC có hướng tốt nhất: ở Cross-MR, $k=100$, \texttt{MC\_line} hơn \covline{} \tvMClineXHdD{} (CI 95\% [\tvMClineXHdLo; \tvMClineXHdHi]), dương ở \tvMClineXHdNp{}/\tvMClineXHdNs{} hệ thống, nhưng $p_{\text{Holm}}=\tvMClineXHdP$; trong từng MR lợi thế gần như biến mất ($\Delta\tau$ từ \tvMCwmrMin{} đến \tvMCwmrMax{}).
 $\tau_b$ ở Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo, còn tầng quy mô, số MR và $k$ không đổi $\tau_b$ có ý nghĩa với \tvNsubj{} hệ thống.
-Odds ratio Mantel--Haenszel của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]) chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
-Ba meta-metric (\texttt{fault\_revelation\_lift}, \texttt{saturation\_rate}, \texttt{false\_security\_rate}) suy biến vì đầu vào chứ không do lỗi tính toán, nên không dùng được trên dữ liệu này.
+Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]) chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
+Các biến thể \texttt{C\_pair}, \texttt{C\_sub}, \texttt{C\_diff\_entropy} và \texttt{ED\_cosine} ở Bảng~\ref{tab:tv2-delta} được định nghĩa trong registry của framework.
+\input{tables/table5-tv2-delta}

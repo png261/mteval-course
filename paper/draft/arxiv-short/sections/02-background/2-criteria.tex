@@ -1,35 +1,17 @@
 % 02-background / 2-criteria
-% Người phụ trách: TODO
-\subsection{Các tiêu chí được đánh giá (5 nhóm, 7 cách đo)}
+% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
+% Nguồn của từng kết luận: comment đầu tables/table3-criteria.tex (đối chiếu 2026-12-09). Tên cách đo trong code: nhóm 1 C_line, C_branch;
+%   nhóm 2 MC_line, MC_branch, MC_func và BCMD, SCMD; nhóm 3 mc_hit (C_hit_diff) và BFHD, SFHD; nhóm 4 MTcov; nhóm 5 TD_*, TSDm.
+% Chưa đối chiếu bài gốc: định nghĩa MTcoverage (Liu 2024, bài trả phí) -> giữ \TODO trong bảng. k-MR của Fu 2024 nằm ngoài 7 cách đo (Mục V-C).
+\subsection{Các tiêu chí được đánh giá}
 \label{sec:bg-criteria}
-\begin{tomtat}
-\textbf{Mục tiêu:} giới thiệu 7 cách đo đủ để người đọc hiểu mỗi cách đo khác nhau ở đâu, và bài gốc kết luận gì (giả thuyết sẽ kiểm chứng ở Mục V).\\
-\textbf{Độ dài:} $\approx$ 0,35 trang: 1 câu dẫn + 5 đoạn ngắn (mỗi nhóm 1--2 câu) + Bảng~\ref{tab:criteria}.
+Chúng tôi đánh giá bảy cách đo thuộc năm nhóm, lấy từ sáu công trình (Bảng~\ref{tab:criteria}); ký hiệu $\mathrm{Cov}(t)$ là tập phần tử mã (dòng, nhánh hoặc hàm) mà input $t$ chạy qua.
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Câu dẫn:} 7 cách đo, 5 nhóm, 6 công trình; ký hiệu $\mathrm{Cov}(t)$ = tập phần tử mã (dòng/nhánh/hàm) input $t$ chạy qua.
-  \item \textit{Nhóm 1 -- Truyền thống} (\covline, \covbranch): hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ \cite{asrafi2011testing}. Nêu điểm yếu \emph{common-path blindness}: hai bên chạy cùng đường vẫn được tính là phủ.
-  \item \textit{Nhóm 2 -- Độ phủ vi sai:} MC = hiệu đối xứng $\mathrm{Cov}(t_a)\triangle\mathrm{Cov}(t_b)$, hợp trên bộ test \cite{ba2026mc}; CMD = khoảng cách từng cặp rồi lấy trung bình \cite{cao2013correlation}. Nêu kết quả đã kiểm chứng của Ba: 50/64 lỗi, nhạy hơn 4 lần.
-  \item \textit{Nhóm 3 -- Tần suất thực thi} (\textit{mc\_hit}): dòng cả hai cùng chạy nhưng hit count (bucket $\log_2$) khác; nguồn FHD \cite{cao2013correlation} và Ankou \cite{manes2020ankou}. (Lưu ý: code so hit count thô, không bucket; nguồn thực là tùy chọn trong artifact của Ba \cite{ba2026mcartifact}.)
-  \item \textit{Nhóm 4 -- Gắn với MR} (MTcoverage): trung bình nhân độ phủ từng MR \cite{liu2024mtcoverage}; chỉ có nghĩa khi bộ test trộn nhiều MR.
-  \item \textit{Nhóm 5 -- Đa dạng input:} đa dạng text trong cặp \cite{giramata2025fairness} và Test Set Diameter (NCD đa tập) \cite{feldt2016diameter}; không cần chạy chương trình.
-  \item \textit{Câu chốt:} các kết luận ở Bảng~\ref{tab:criteria} được đo trên dữ liệu và giao thức khác nhau, nên không so sánh trực tiếp được $\rightarrow$ cần \mteval.
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item tên cách đo trong code: nhóm 1 \texttt{C\_line, C\_branch}; nhóm 2 \texttt{MC\_line, MC\_branch, MC\_func} và \texttt{BCMD, SCMD}; nhóm 3 \texttt{mc\_hit} (và \texttt{BFHD, SFHD}); nhóm 4 \texttt{MTcov}; nhóm 5 \texttt{TD\_levenshtein, TD\_lexical, TD\_tfidf} và \texttt{TSDm}.
-  \item công thức và mức trung thành với bài gốc (faithful/adapted): \texttt{code/docs/REGISTRY.md}, \texttt{code/docs/METRICS.md}.
-\end{itemize}
-\textbf{Trích dẫn:} \cite{asrafi2011testing,cao2013correlation,ba2026mc,manes2020ankou,liu2024mtcoverage,giramata2025fairness,feldt2016diameter}.
+\textit{Nhóm 1, độ phủ truyền thống}, lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}; điểm yếu của nhóm này là hai bên chạy cùng một đường vẫn được tính là phủ, dù MR không kiểm chứng được gì trên phần mã đó.
+\textit{Nhóm 2, độ phủ vi sai}, chỉ tính phần mã mà đúng một bên chạy qua: MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}, còn khoảng cách CMD đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
+\textit{Nhóm 3, tần suất thực thi}, tính cả phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau (\textit{mc\_hit}, một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}, cùng ý tưởng với khoảng cách Hamming theo tần suất~\cite{cao2013correlation}).
+\textit{Nhóm 4, gắn với MR}, tính độ phủ riêng cho từng MR rồi gộp lại (MTcoverage~\cite{liu2024mtcoverage}), nên chỉ khác độ phủ truyền thống khi bộ test trộn nhiều MR.
+\textit{Nhóm 5, đa dạng input}, không cần chạy chương trình: độ đa dạng văn bản giữa input nguồn và input follow-up~\cite{giramata2025fairness} và Test Set Diameter, độ đa dạng của cả bộ test tính bằng khoảng cách nén~\cite{feldt2016diameter}.
 
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Đã đối chiếu PDF: Ba 2026, Feldt 2016. Cao 2013, Asrafi 2011, Liu 2024, Giramata 2025 chưa có PDF trong references/: thêm PDF và đối chiếu số trước khi điền cột "Kết luận".
-  \item Sáu khoảng cách của Cao đã đối chiếu với bản accepted manuscript (doi 10.25916/sut.26215733), khớp với code.
-  \item k-MR của Fu 2024 (\texttt{A\_kMR*}, \texttt{C\_kMR*}) đã cài nhưng không nằm trong 7 cách đo: quyết định có thêm hay không và ghi lý do.
-  \item Bản nháp đầy đủ của mục này có trong scratchpad (drafts/2-criteria.tex) để tham khảo.
-\end{itemize}
-\textbf{Xong khi:} mỗi nhóm có định nghĩa 1 câu + 1 trích dẫn; Bảng~\ref{tab:criteria} hết TODO.
-\end{tomtat}
+Các kết luận của bài gốc ở Bảng~\ref{tab:criteria} được rút ra trên hệ thống, đáp án và giao thức khác nhau, phần lớn theo từng MR và không cố định kích thước bộ test, nên không so sánh trực tiếp với nhau được.
 \input{tables/table3-criteria}
