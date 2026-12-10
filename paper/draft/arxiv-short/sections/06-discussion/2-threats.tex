@@ -12,7 +12,7 @@ Các cách đo được cài đặt lại từ bài gốc nên có thể sai kh�
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
 Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash (23\% trên SQLite và 35\% trên DuckDB), nên chúng tôi dùng kill matrix chỉ tính vi phạm MR không kèm crash.
-Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant được chạy tới.
+Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant mà ít nhất một cặp hợp lệ trong pool kill được.
 
 \textit{Tính hợp lệ ngoại tại.}
 Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
