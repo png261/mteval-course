@@ -1,25 +1,19 @@
 % 02-background / 3-benchmark-gaps
-% Người phụ trách: TODO
+% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
+% Đã mở từng artifact (2026-12-09/10) để xác nhận thành phần:
+%   Ba 2026 (github.com/nus-test/metamorphic_coverage @5d52863): Code/ + Data/Q.1–Q.5 chỉ có bảng tổng hợp .xlsx; không có độ phủ hay kill từng cặp.
+%   MR-Scout (github.com/MR-Scout/MR-Scout.github.io): 11.350 test có mã hoá MR từ dự án Java (MTC_Dataset.json); không có độ phủ từng bên, không có kill matrix.
+%   Srinivasan (zenodo 10936377): một file "MR Prioritize.zip" (< 0,1 MB), gói tái lập việc xếp thứ tự MR.
+%   Li et al. (zenodo 20250665): mã nguồn thí nghiệm SMS (16 MB) trên 12 chương trình tính toán số, kết quả theo MR.
+%   Defect4MR (zenodo 21203937, v1.0.1; concept DOI 21203424): 34 cặp lỗi/sửa kèm MR; không có độ phủ.
+%   MT x regression (zenodo 7601725): mã nguồn SWMM, 40 test, bảng kết quả 760 ca (19 MR x 40 input) và bảng mutation .xlsx; không có độ phủ.
+% Chưa mở kho dữ liệu của Defects4J/Pearson 2017 và FaRM: mô tả theo bài báo tương ứng.
 \subsection{Hạn chế của các benchmark hiện có}
 \label{sec:bg-benchmarks}
-\begin{tomtat}
-\textbf{Mục tiêu:} chứng minh chưa có bộ dữ liệu nào đủ để so sánh 5 nhóm tiêu chí, từ đó định vị \mteval{} (giống RCAEval §2 so sánh các dataset RCA).\\
-\textbf{Độ dài:} $\approx$ 0,25 trang, 3 đoạn.
+Để so sánh năm nhóm tiêu chí trên, mỗi cặp test cần có (a) input nguồn và input follow-up gắn nhãn MR, (b) độ phủ của \emph{từng bên} và (c) kill matrix giữa cặp test và mutant.
+Thiếu (b) thì không tính được nhóm 2 và nhóm 3; thiếu (c) thì không có đáp án.
 
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Đ1 -- Yêu cầu dữ liệu:} mỗi cặp test cần (a) input nguồn/follow-up gắn nhãn MR, (b) độ phủ \emph{từng bên}, (c) kill matrix cặp $\times$ mutant. Thiếu (b) $\Rightarrow$ không tính được nhóm 2, 3; thiếu (c) $\Rightarrow$ không có đáp án.
-  \item \textit{Đ2 -- Kiểm thử thông thường đã có:} Defects4J (kill map + độ phủ GZoltar) \cite{just2014defects4j,pearson2017fl}; FaRM (kill matrix cho CoREBench, Codeflaws) \cite{chekam2020selecting}.
-  \item \textit{Đ3 -- Artifact MT chỉ có từng phần:} artifact MC chỉ có số liệu tổng hợp \cite{ba2026mcartifact}; MR-Scout không có độ phủ hay kill matrix \cite{xu2024mrscout}; các artifact khác chỉ có kết quả theo MR/bộ test hoặc thiếu độ phủ \cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact}. Câu chốt: \mteval{} có đủ (a)--(c) cho hệ thống C/C++.
-  \item \textit{Tùy chọn:} thay Đ3 bằng một bảng nhỏ (artifact $\times$ (a)/(b)/(c)) nếu Bảng~\ref{tab:related} chưa thể hiện.
-\end{enumerate}
-\textbf{Trích dẫn:} như trên; RCAEval \cite{pham2025rcaeval} nếu muốn nêu mô hình "dataset + framework".
-
-\textbf{Lưu ý:}
-\begin{itemize}
-  \item Mở từng artifact Zenodo để xác nhận nó có/không có (a)--(c); ghi kết quả kiểm tra vào comment.
-  \item Defect4MR: DOI trong đề cương (21203937) khác code/README (21203424): chốt một DOI.
-  \item Bản nháp có trong scratchpad (drafts/3-benchmark-gaps.tex).
-\end{itemize}
-\textbf{Xong khi:} mỗi artifact được nêu kèm thành phần nó thiếu, có kiểm chứng.
-\end{tomtat}
+Với kiểm thử thông thường, dữ liệu loại này đã có: Defects4J~\cite{just2014defects4j} kèm kill matrix và độ phủ của từng test trong nghiên cứu định vị lỗi~\cite{pearson2017fl}, và FaRM công bố kill matrix cho CoREBench và Codeflaws~\cite{chekam2020selecting}.
+Với MT, các artifact hiện có chỉ đáp ứng từng phần.
+Artifact của MC chỉ có mã nguồn và các bảng số liệu tổng hợp~\cite{ba2026mcartifact}; MR-Scout công bố hơn 11.000 test có mã hoá MR nhưng không có độ phủ từng bên hay kill matrix~\cite{xu2024mrscout}; các artifact còn lại chỉ có kết quả theo MR hoặc theo bộ test, không có độ phủ~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact}.
+Theo hiểu biết của chúng tôi, \mteval{} là bộ dữ liệu đầu tiên có đủ (a)--(c) cho các hệ thống C/C++, theo mô hình ``bộ dữ liệu kèm framework'' của RCAEval~\cite{pham2025rcaeval}.

@@ -1,14 +1,7 @@
 % 07-conclusion / 1-summary
-% Người phụ trách: TODO
-\begin{tomtat}
-\textbf{Mục tiêu:} khép bài: nhắc lại đóng góp và kết quả, nêu hướng tiếp theo.\\
-\textbf{Độ dài:} 1 đoạn, 4--5 câu.
-
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item Câu 1: bài giới thiệu \mteval{} (benchmark + framework).
-  \item Câu 2--3: kết quả chính của thực nghiệm sơ bộ (Bảng IV, Hình 3).
-  \item Câu 4: hướng phát triển: lấp các ô trống của ma trận thể loại $\times$ quy mô (Bảng~\ref{tab:subjects}), phân tích nguyên nhân (RQ3 của đề cương), thêm SMT solver, trình biên dịch, tầng trung bình (grep), lỗi thật kèm độ phủ, thêm cách đo (vd.\ k-MR).
-\end{enumerate}
-\textbf{Xong khi:} không có thông tin mới chưa xuất hiện trong bài.
-\end{tomtat}
+% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
+% Số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-A, V-B. Không có thông tin mới ngoài các mục trước.
+Bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí đủ của MT với cùng đáp án và cùng kích thước bộ test.
+Trong thực nghiệm sơ bộ, các cách đo vi sai có tương quan gộp cao nhất với mutation score ($\tau_b$ 0,15--0,16 so với 0,07 của \covline), nhưng không cách đo nào vượt \covline{} có ý nghĩa thống kê, và kết quả khác nhau nhiều giữa các hệ thống ($I^2$ từ 76\% đến 88\% với các cách đo vi sai).
+Số MR trong bộ test ảnh hưởng ít tới tương quan khi tính riêng trong từng tổ hợp MR.
+Trong thời gian tới, chúng tôi sẽ lấp các ô còn trống của ma trận thể loại và tầng quy mô (Bảng~\ref{tab:subjects}), nhất là trình biên dịch và tầng trung bình, bổ sung lỗi thật có kèm độ phủ, thêm các cách đo mới như k-MR, và phân tích nguyên nhân của khác biệt giữa các hệ thống.
