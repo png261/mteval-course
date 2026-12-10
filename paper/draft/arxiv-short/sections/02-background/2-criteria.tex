@@ -11,7 +11,7 @@
   \item \textit{Câu dẫn:} 7 cách đo, 5 nhóm, 6 công trình; ký hiệu $\mathrm{Cov}(t)$ = tập phần tử mã (dòng/nhánh/hàm) input $t$ chạy qua.
   \item \textit{Nhóm 1 -- Truyền thống} (\covline, \covbranch): hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ \cite{asrafi2011testing}. Nêu điểm yếu \emph{common-path blindness}: hai bên chạy cùng đường vẫn được tính là phủ.
   \item \textit{Nhóm 2 -- Độ phủ vi sai:} MC = hiệu đối xứng $\mathrm{Cov}(t_a)\triangle\mathrm{Cov}(t_b)$, hợp trên bộ test \cite{ba2026mc}; CMD = khoảng cách từng cặp rồi lấy trung bình \cite{cao2013correlation}. Nêu kết quả đã kiểm chứng của Ba: 50/64 lỗi, nhạy hơn 4 lần.
-  \item \textit{Nhóm 3 -- Tần suất thực thi} (\textit{mc\_hit}): dòng cả hai cùng chạy nhưng hit count (bucket $\log_2$) khác; nguồn FHD \cite{cao2013correlation} và Ankou \cite{manes2020ankou}.
+  \item \textit{Nhóm 3 -- Tần suất thực thi} (\textit{mc\_hit}): dòng cả hai cùng chạy nhưng hit count (bucket $\log_2$) khác; nguồn FHD \cite{cao2013correlation} và Ankou \cite{manes2020ankou}. (Lưu ý: code so hit count thô, không bucket; nguồn thực là tùy chọn trong artifact của Ba \cite{ba2026mcartifact}.)
   \item \textit{Nhóm 4 -- Gắn với MR} (MTcoverage): trung bình nhân độ phủ từng MR \cite{liu2024mtcoverage}; chỉ có nghĩa khi bộ test trộn nhiều MR.
   \item \textit{Nhóm 5 -- Đa dạng input:} đa dạng text trong cặp \cite{giramata2025fairness} và Test Set Diameter (NCD đa tập) \cite{feldt2016diameter}; không cần chạy chương trình.
   \item \textit{Câu chốt:} các kết luận ở Bảng~\ref{tab:criteria} được đo trên dữ liệu và giao thức khác nhau, nên không so sánh trực tiếp được $\rightarrow$ cần \mteval.
