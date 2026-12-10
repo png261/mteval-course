@@ -3,7 +3,7 @@
 % Số liệu: results/SUMMARY.md §5 (Bảng IV, partial τ), §7 (k), §8 (đáp án), §10 (kích thước) — 11 gói
 \subsection{Kết quả tổng hợp}
 \label{sec:rq1}
-Bảng~\ref{tab:rq1} cho thấy các cách đo vi sai đứng đầu khi gộp qua 11 gói: mc\_hit đạt $\tau_b = 0{,}16$ [0{,}08; 0{,}24], MC$_{branch}$ và MC$_{line}$ 0{,}15, trong khi \covbranch{} đạt 0{,}10, k-MR 0{,}08 (với $k = 1$; 0{,}02 với $k = 2$ trên 8 gói tính được), \covline{} 0{,}07 và baseline ngẫu nhiên $-0{,}01$.
+Bảng~\ref{tab:rq1} và Hình~\ref{fig:pooled} cho thấy các cách đo vi sai đứng đầu khi gộp qua 11 gói: mc\_hit đạt $\tau_b = 0{,}16$ [0{,}08; 0{,}24], MC$_{branch}$ và MC$_{line}$ 0{,}15, trong khi \covbranch{} đạt 0{,}10, k-MR 0{,}08 (với $k = 1$; 0{,}02 với $k = 2$ trên 8 gói tính được), \covline{} 0{,}07 và baseline ngẫu nhiên $-0{,}01$.
 Tuy vậy, không cách đo nào có $\Delta\tau$ so với \covline{} có ý nghĩa trong bất kỳ gói nào sau hiệu chỉnh Holm, và độ biến thiên giữa các gói rất lớn ($I^2 = 76$--$88\%$ với các cách đo vi sai): MC$_{line}$ đạt 0{,}43 trên replace và 0{,}39 trên DuckDB nhưng $-0{,}10$ trên tot\_info.
 Phần thông tin vượt độ phủ dòng là có nhưng nhỏ: partial Kendall theo \covline{} trung bình 0{,}14 với mc\_hit, 0{,}13 với MC$_{branch}$ và MC$_{line}$, và chỉ 0{,}05 với k-MR ($k = 1$).
 Trên đúng hai DBMS mà Ba và cộng sự dùng \cite{ba2026mc}, MC$_{line}$ vượt \covline{} trên DuckDB (0{,}39 so với 0{,}18) nhưng ngang \covline{} trên SQLite (0{,}12 so với 0{,}12), nên kết luận MC tương quan với khả năng phát hiện lỗi tốt hơn độ phủ dòng chỉ đúng một phần khi kích thước bộ test được cố định.
@@ -11,3 +11,4 @@ Các cách đo khoảng cách của Cao và cộng sự \cite{cao2013correlation
 Theo kích thước bộ test, các cách đo theo độ phủ giảm khi $k$ tăng do bão hoà (\covline{} 0{,}13 ở $k = 25$ còn 0{,}07 ở $k = 100$, k-MR 0{,}14 còn 0{,}08), còn các cách đo vi sai giữ nguyên hoặc tăng (MC$_{line}$ 0{,}12 lên 0{,}15, mc\_hit 0{,}16 ở cả hai).
 Theo đáp án, dùng \texttt{MS\_mt\_rel} cho $\tau_b$ gần như không đổi, còn với \texttt{MS\_mt\_min} các cách đo MC giảm khoảng một nửa (MC$_{line}$: 0{,}14 xuống 0{,}07, trung bình qua gói) trong khi \covline{} giữ nguyên.
 \input{tables/table4-rq1}
+\input{figures/fig-pooled}

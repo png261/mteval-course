@@ -1,8 +1,9 @@
 % Hình fig3-rq2-trend — sinh bởi code/experiments/full_v1/plot_fig2_combo.py --source combo (run_overnight.sh)
+% 10/12/2026: vẽ lại với k-MR (A_kMR1_branch) thay MTcoverage cho nhóm 4; cùng dữ liệu results_combo/meta/fig2_combo_summary_combo.csv.
 % 11 gói. Copy results_combo/meta/fig3_rq2_trend_combo.pdf → figures/fig3-rq2-trend.pdf
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3-rq2-trend.pdf}
-  \caption{Kendall $\tau_b$ theo số MR trong bộ test ($m$), từng gói, $k = 100$. Đường: trung vị qua các tổ hợp $m$ MR (mỗi tổ hợp 150 bộ test, 3 seed); dải: khoảng tứ phân vị (ở $m = M_s$, chỉ một tổ hợp: qua 3 seed). Màu theo nhóm cách đo; \covline{} nét đứt. MTcoverage (định nghĩa của nhóm, xem Mục~\ref{sec:rq3}) không vẽ ở $m = 1$.}
+  \caption{Kendall $\tau_b$ theo số MR trong bộ test ($m$), từng gói, $k = 100$. Đường: trung vị qua các tổ hợp $m$ MR (mỗi tổ hợp 150 bộ test, 3 seed); dải: khoảng tứ phân vị (ở $m = M_s$, chỉ một tổ hợp: qua 3 seed). Màu theo nhóm cách đo (số trong ngoặc ở chú giải là số nhóm ở Bảng~\ref{tab:criteria}); \covline{} nét đứt. k-MR mới chỉ được chấm ở $m = M_s$ nên chỉ có một điểm ở mỗi gói.}
   \label{fig:rq2}
 \end{figure*}

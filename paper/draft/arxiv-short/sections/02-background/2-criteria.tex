@@ -6,6 +6,8 @@
 \subsection{Các tiêu chí được đánh giá}
 \label{sec:bg-criteria}
 Chúng tôi đánh giá bảy cách đo thuộc năm nhóm, lấy từ sáu công trình (Bảng~\ref{tab:criteria}); ký hiệu $\mathrm{Cov}(t)$ là tập phần tử mã (dòng, nhánh hoặc hàm) mà input $t$ chạy qua.
+Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà ba nhóm đầu tính tới.
+\input{figures/fig-example}
 
 \textit{Nhóm 1, độ phủ truyền thống}, lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}; điểm yếu của nhóm này là hai bên chạy cùng một đường vẫn được tính là phủ, dù MR không kiểm chứng được gì trên phần mã đó.
 \textit{Nhóm 2, độ phủ vi sai}, chỉ tính phần mã mà đúng một bên chạy qua: MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}, còn khoảng cách CMD đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
