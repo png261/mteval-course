@@ -11,6 +11,7 @@ The measures are re-implemented from the original papers and may therefore devia
 
 \textit{Construct validity.}
 We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
+The SIR packages also contain seeded-fault versions and the SQLite package contains real bugs (Section~\ref{sec:kills}); we do not use them as ground truth because they exist only for the small SIR programs and one large system, so our conclusions concern mutants and do not extend to real faults.
 On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
 In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
 

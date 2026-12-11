@@ -12,12 +12,12 @@ references.bib               # shared bibliography
 sections/
   00-abstract.tex
   01-introduction.tex        # wrapper: \section + \input of its parts
-  01-introduction/           #   1-context, 2-limitations, 3-contributions
+  01-introduction/           #   1-context, 2-limitations, 3-research-questions, 4-contributions
   02-background(.tex|/)      #   1-adequacy, 2-criteria, 3-benchmark-gaps
   03-benchmark(.tex|/)       #   0-overview, 1-subjects (thể loại × quy mô), 2-construction (quy trình 6 bước),
                              #   3-mrs-and-pairs, 4-trace-collection, 5-mutants-and-kills, 6-quality-and-format, 7-extensibility-license
   04-framework(.tex|/)       #   1-baselines, 2-sampling, 3-metrics
-  05-evaluation(.tex|/)      #   0-setup, 1-overall, 2-by-package-and-mr, 3-observations  (RCAEval-style, no RQs)
+  05-evaluation(.tex|/)      #   0-setup, 1-rq1-effectiveness, 2-rq2-composition, 3-rq3-systems  (one subsection per RQ)
   06-discussion(.tex|/)      #   1-guidelines, 2-threats
   07-conclusion(.tex|/)      #   1-summary, 2-availability
 tables/                      # table1-related, table2-subjects (quy mô + thể loại), table3-criteria, table4-rq1
@@ -29,7 +29,7 @@ Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and 
 ## Assignment (phân công)
 
 - **Nhóm 1:** Mục III (Bộ dữ liệu MTEval), bảng hệ thống, Hình 1. Giới hạn ≤ 1 trang kể cả bảng/hình.
-- **Nhóm 2:** Mục IV (Khung đánh giá) và Mục V (Thực nghiệm sơ bộ), bảng kết quả, Hình 3. Giới hạn ≤ 1 trang cho cả IV + V, kể cả bảng/hình.
+- **Nhóm 2:** Mục IV (Khung đánh giá) và Mục V (Đánh giá thực nghiệm), bảng kết quả, Hình 3. Giới hạn ≤ 1 trang cho cả IV + V, kể cả bảng/hình.
 - Các phần còn lại: TODO.
 
 | File | Owner |
@@ -39,7 +39,8 @@ Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and 
 | `sections/00-abstract.tex` | TODO |
 | `sections/01-introduction/1-context.tex` | TODO |
 | `sections/01-introduction/2-limitations.tex` | TODO |
-| `sections/01-introduction/3-contributions.tex` | TODO |
+| `sections/01-introduction/3-research-questions.tex` | TODO |
+| `sections/01-introduction/4-contributions.tex` | TODO |
 | `sections/02-background/1-adequacy.tex` | TODO |
 | `sections/02-background/2-criteria.tex` | TODO |
 | `sections/02-background/3-benchmark-gaps.tex` | TODO |
@@ -55,9 +56,9 @@ Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and 
 | `sections/04-framework/2-sampling.tex` | Nhóm 2 |
 | `sections/04-framework/3-metrics.tex` | Nhóm 2 |
 | `sections/05-evaluation/0-setup.tex` | Nhóm 2 |
-| `sections/05-evaluation/1-overall.tex` | Nhóm 2 |
-| `sections/05-evaluation/2-by-package-and-mr.tex` | Nhóm 2 |
-| `sections/05-evaluation/3-observations.tex` | Nhóm 2 |
+| `sections/05-evaluation/1-rq1-effectiveness.tex` | Nhóm 2, TV2 (kiểm tra chéo) |
+| `sections/05-evaluation/2-rq2-composition.tex` | Nhóm 2 |
+| `sections/05-evaluation/3-rq3-systems.tex` | Nhóm 2, TV2 |
 | `sections/06-discussion/1-guidelines.tex` | TODO |
 | `sections/06-discussion/2-threats.tex` | TODO |
 | `sections/07-conclusion/1-summary.tex` | TODO |
