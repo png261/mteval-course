@@ -1,0 +1,11 @@
+% Fig. fig1-overview: overview + construction pipeline.
+% Content: the 6 dataset construction steps (MR -> test pairs -> per-side coverage -> mutants -> kill matrix -> audit/packaging),
+%   with output files mr_spec.json, pairs.json, elements.npz, mutants_all.json, kill matrix, MANIFEST.sha256,
+%   followed by the evaluation framework (7 measures x meta-metrics -> result tables and figures).
+% Drawn with TikZ: source figures/fig1-overview-src.tex (build command at the top of that file), exported as vector PDF, one column wide (\linewidth).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1-overview.pdf}
+  \caption{Construction pipeline of each \mteval{} data package (Steps 1--6) and the evaluation framework.}
+  \label{fig:overview}
+\end{figure}

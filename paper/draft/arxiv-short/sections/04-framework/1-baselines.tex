@@ -1,19 +1,9 @@
 % 04-framework / 1-baselines
-% Người phụ trách: Nhóm 2
+% Người phụ trách: Nhóm 2 (TV1 Đức)
+% Code: C_random = mteval/metrics/baselines/c_random.py (seeded_uniform: sha256(seed + chỉ số cặp) -> U(0,1));
+%       C_line, C_branch = mteval/metrics/coverage/.
 \subsection{Baseline}
 \label{sec:baselines}
-\begin{tomtat}
-\textbf{Mục tiêu:} nêu hai mốc so sánh để biết một cách đo có "hơn" hay không.\\
-\textbf{Độ dài:} 2--3 câu.
-
-\textbf{Dàn ý:}
-\begin{enumerate}
-  \item \textit{Ngẫu nhiên:} điểm ngẫu nhiên cho mỗi bộ test ($\tau_b \approx 0$): mức sàn.
-  \item \textit{Độ phủ truyền thống:} \covline{} và \covbranch{} dưới cùng giao thức: mốc mà mọi cách đo MT phải vượt.
-\end{enumerate}
-\textbf{Số liệu lấy từ:}
-\begin{itemize}
-  \item \texttt{C\_random} / \texttt{random\_baseline}, \texttt{C\_line}, \texttt{C\_branch} trong REGISTRY.
-\end{itemize}
-\textbf{Xong khi:} mọi bảng kết quả có hai dòng baseline này.
-\end{tomtat}
+Để biết một cách đo có thật sự mang thông tin về khả năng phát hiện lỗi hay không, mọi kết quả được so với hai mốc.
+\textit{Ngẫu nhiên:} mỗi bộ test nhận một điểm đều trên $[0,1]$, sinh tất định từ seed và tập chỉ số cặp của bộ test; điểm này không phụ thuộc nội dung bộ test nên $\tau_b \approx 0$, là mức sàn.
+\textit{Độ phủ truyền thống:} \covline{} và \covbranch{}, tức hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test, tính trên cùng các bộ test theo cùng giao thức (Mục~\ref{sec:sampling}); một cách đo dành riêng cho MT chỉ đáng dùng khi vượt được mốc này.

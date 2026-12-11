@@ -3,7 +3,7 @@
 [![Subjects](https://img.shields.io/badge/Large_subjects-SQLite_%7C_DuckDB_%7C_Z3-blue.svg)](LARGE_BENCHMARK.md)
 [![Audit](https://img.shields.io/badge/Dataset_audit-0_errors%20%2B%20warnings-blue.svg)](QUALITY_GATE.md)
 
-The large tier of the **v1-preview** release (Zenodo draft `10.5281/zenodo.24424157`, unpublished) contains **three**
+The large tier of the **v1-preview** release (Zenodo `10.5281/zenodo.24424157`, published as v1.0 on 09/12/2026) contains **three**
 subjects: SQLite, DuckDB and Z3, at the versions used by Ba et al. (ISSTA 2026). CVC4 and TVM are not in the release
 (CVC4's whole population of 21,181 mutants would take about 2,800 worker-hours), and the old "CERTIFIED_GOLD" rating
 no longer exists (see [QUALITY_GATE.md](QUALITY_GATE.md)). The whole release (11 subjects) is described in
