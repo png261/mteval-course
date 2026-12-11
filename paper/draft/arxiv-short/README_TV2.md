@@ -9,7 +9,7 @@ Phần này gồm các cách đo vi sai (MC và biến thể, C\_pair, C\_sub, C
 | `sections/04-framework/5-tv2-inference.tex` | `04-framework.tex` | Giao thức, $\Delta\tau$ + CI + Holm, hồi quy, Mantel--Haenszel |
 | `sections/05-evaluation/4-tv2-delta.tex` | `05-evaluation.tex` | Kết quả RQ1 so với cov\_line; kèm `tables/table5-tv2-delta.tex`, `figures/fig4-tv2-forest.tex` |
 | `sections/05-evaluation/5-tv2-mechanism.tex` | `05-evaluation.tex` | RQ2 (thiết kế, tầng quy mô) và RQ3 (OR); kèm `tables/table6-tv2-mh.tex` |
-| `sections/05-evaluation/6-tv2-summary.tex` | `05-evaluation.tex` | **Thay** cho hai file trên khi bài chỉ có 4 trang |
+| (bản rút gọn, trước đây `6-tv2-summary.tex`) | `05-evaluation/1-rq1-effectiveness.tex`, `2-rq2-composition.tex`, `3-rq3-systems.tex` | Bài chính dùng bản rút gọn, nay chia theo RQ: kiểm tra chéo và Bảng V ở RQ1, Cross-MR ở RQ2, tầng quy mô và Mantel--Haenszel ở RQ3 |
 | `sections/06-discussion/3-tv2-meta-audit.tex` | `06-discussion.tex` | Kiểm tra meta-metric; kèm `tables/table7-tv2-meta.tex` |
 | `sections/06-discussion/4-tv2-threats.tex` | `06-discussion.tex` | Có thể gộp vào `2-threats.tex` |
 
