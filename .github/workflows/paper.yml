@@ -3,12 +3,13 @@ name: paper
 # Builds the arXiv short paper with pdfLaTeX (the engine arXiv uses), in two variants:
 #   main.pdf        drafting version with the outline notes and TODOs
 #   main-final.pdf  submission version (\shownotesfalse); its page count is reported in the job summary
+# The English version (paper/draft/arxiv-short-en) is built by the build-en job; it reads figures and references.bib from arxiv-short.
 on:
   push:
     branches: [main]
-    paths: ["paper/draft/arxiv-short/**", ".github/workflows/paper.yml"]
+    paths: ["paper/draft/arxiv-short/**", "paper/draft/arxiv-short-en/**", ".github/workflows/paper.yml"]
   pull_request:
-    paths: ["paper/draft/arxiv-short/**", ".github/workflows/paper.yml"]
+    paths: ["paper/draft/arxiv-short/**", "paper/draft/arxiv-short-en/**", ".github/workflows/paper.yml"]
 
 permissions:
   contents: read
@@ -47,3 +48,20 @@ jobs:
           path: |
             paper/draft/arxiv-short/main.pdf
             paper/draft/arxiv-short/main-final.pdf
+
+  build-en:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the English version with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper/draft/arxiv-short-en
+          root_file: main.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf-en
+          path: paper/draft/arxiv-short-en/main.pdf
