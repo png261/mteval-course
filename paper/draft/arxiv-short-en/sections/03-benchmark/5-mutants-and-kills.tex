@@ -15,7 +15,7 @@ For a fixed operator set, Mull enumerates all first-order mutants, so the mutant
 A mutant that no pair reaches cannot be killed, so only the reached mutants need to be actually run, and the rest are recorded as not killed; in SQLite, DuckDB, Z3 and grep, the numbers of reached mutants are 6,112, 4,053, 1,306 and 1,586, respectively.
 
 Each valid pair is run on each mutant; a (mutant, pair) cell is a \emph{kill} when the MR is violated, while crashes and timeouts are recorded separately.
-The default ground truth does not count cells with a crash\them{ or a timeout: when one side crashes or runs out of time, the two results differ even though the MR was never really checked; for crashes alone,}\xoa{, because} 23\% (SQLite) and 35\% (DuckDB) of the killed mutants are killed only through these cells.
+The default ground truth does not count cells with a crash \them{or a timeout: when one side crashes or runs out of time, the two results differ even though the MR was never really checked; for crashes alone,}\xoa{, because} 23\% (SQLite) and 35\% (DuckDB) of the killed mutants are killed only through these cells.
 The number of killed mutants therefore drops from 960 to \xoa{735}\,\them{732} (SQLite) and from 940 to \xoa{615}\,\them{613} (DuckDB). In Z3, the ground truth also does not count the SAE pairs, which are used only for the coverage and MC analyses as in Ba et al.~\cite{ba2026mc}: 29 of the 125 killed mutants of Z3 are killed only on SAE pairs, so Z3 has 96 left.
 On the large systems only 20--32\% of the mutants are reached by some pair (SIR: 92--100\%, grep: 53\%), so the mutation score is computed over the mutants that at least one valid pair in the pool can kill (Section~\ref{sec:metrics}).
 
