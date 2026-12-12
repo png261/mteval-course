@@ -11,7 +11,7 @@
 % Xanh lá = phần Trang bổ sung (review 06/12), đã kiểm 06/12 trên 12 gói server: quần thể 19.361/14.363, 5 mutant DuckDB treo,
 %   cxx_default (4 hệ lớn) / cxx_all (SIR, grep); SQLite 960->735 (mẫu cũ 118->88), DuckDB 940->615, Z3 125->96; bỏ thêm ô timeout (12/12): SQLite 732, DuckDB 613, Z3 96; SQLite kill_cells_not_reproduced 18.180 (mẫu cũ 2.869).
 %   DuckDB "2.015" của bản review là kill_cells_removed (lọc theo cặp hợp lệ, 291->125), KHÔNG phải chạy lại fork-server: đã bỏ.
-%   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615,
+%   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615; bỏ thêm ô timeout (12/12): SQLite 133/732, DuckDB 88/613,
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
 % 08/12: tách thành tiểu mục riêng; thứ tự: sinh mutant -> kill -> đáp án -> mutant dư thừa/tương đương.
 %   CVC4 chuyển sang 1-subjects; chạy lại fork-server và 2.185/2.200 chuyển sang 6-quality-and-format;
