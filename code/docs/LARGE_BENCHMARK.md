@@ -21,11 +21,11 @@ no longer exists (see [QUALITY_GATE.md](QUALITY_GATE.md)). The whole release (11
 | Mutants (Mull `cxx_default`, whole population) | 19,328 (33 of 19,361 excluded) | 14,328 (35 of 14,363 excluded) | 6,628 |
 | Mutants reached by any pair | 6,112 | 4,053 | 1,306 |
 | Mutants killed, crash cells counted | 960 | 940 | 125 (incl. SAE pairs) |
-| Mutants killed, default ground truth | 735 | 615 | 96 |
+| Mutants killed, default ground truth | 732 | 613 | 96 |
 
 Excluded mutants hang the program, run out of memory or run longer than 6 hours; they are listed in each package.
-The default ground truth ignores (mutant, pair) cells with a crash, because 23% (SQLite) and 35% (DuckDB) of killed
-mutants are killed only through such cells; for Z3 it also ignores SAE pairs, which are used for coverage and MC only,
+The default ground truth ignores (mutant, pair) cells with a crash or a timeout (the MR is not really checked there);
+23% (SQLite) and 35% (DuckDB) of killed mutants are killed only through crash cells; for Z3 it also ignores SAE pairs, which are used for coverage and MC only,
 as in Ba et al.
 
 ## How to use this data
